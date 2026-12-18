@@ -78,7 +78,7 @@
       "Useful Everyday Products"
     ];
 
-    // Initial 15 Handover Products (3 Direct CJdropshipping Leads + 12 Handover Candidates)
+    // Initial Baseline Products (Fallback if products.json has not loaded yet)
     const INITIAL_PRODUCTS = [
       {
         id: "TVL-CJ-166959",
@@ -99,6 +99,7 @@
         marketplaceSource: "CJdropshipping / Amazon Seasonal Movers",
         supplierReliability: "Verified CJ Warehouse SKU (98.4% dispatch rate)",
         researchDate: "2026-12-10",
+        image: "",
         description: "Compact 90-degree foldable USB-C rechargeable personal fan with real-time digital battery/speed display and detachable neck lanyard."
       },
       {
@@ -120,6 +121,7 @@
         marketplaceSource: "CJdropshipping / TikTok Summer & Commute Trends",
         supplierReliability: "Verified CJ Warehouse SKU",
         researchDate: "2026-12-10",
+        image: "",
         description: "Hands-free 180-degree articulating turbo fan designed to hang comfortably around the neck, fold onto an office desk, or carry handheld."
       },
       {
@@ -141,259 +143,8 @@
         marketplaceSource: "CJdropshipping / Cross-Border Gadget Index",
         supplierReliability: "Verified CJ Warehouse SKU",
         researchDate: "2026-12-10",
+        image: "",
         description: "Brushless high-velocity pocket air duster and personal cooling fan with stepless rotary dial control and USB-C fast charging."
-      },
-      {
-        id: "TVL-CAND-01",
-        sku: "TVL-SHP-01",
-        name: "Seamless Tummy-Control Sculpting Bodysuit",
-        category: "Fashion & Clothing",
-        verified: false,
-        statusLabel: "Unverified — Sizing Chart & Return Risk Audit Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 7.50,
-        shippingCost: 4.50,
-        stock: 0,
-        variants: ["S", "M", "L", "XL", "2XL"],
-        destinations: ["US", "UK", "CA", "EU", "AU"],
-        deliveryEstimate: "Unverified (Est. 7–14 days)",
-        demandEvidence: "Priority US marketplace candidate #1; high repeat demand but requires strict US/UK/EU sizing standardization before activation.",
-        marketplaceSource: "US Marketplace Trend Sample",
-        supplierReliability: "Unverified — Requires sample size-accuracy check",
-        researchDate: "2026-12-10",
-        description: "Breathable high-stretch nylon-spandex compression bodysuit with adjustable straps and snap-gusset closure."
-      },
-      {
-        id: "TVL-CAND-02",
-        sku: "TVL-TGH-02",
-        name: "Fleece-Lined Translucent Thermal Tights",
-        category: "Fashion & Clothing",
-        verified: false,
-        statusLabel: "Unverified — Seasonal & Weight Tier Check Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 5.20,
-        shippingCost: 4.40,
-        stock: 0,
-        variants: ["Translucent Black (220g)", "Mocha Fleece (220g)"],
-        destinations: ["US", "UK", "CA", "EU"],
-        deliveryEstimate: "Unverified (Est. 7–14 days)",
-        demandEvidence: "Priority US marketplace candidate #2; strong winter demand in North America & Europe (low relevance in tropical markets).",
-        marketplaceSource: "US Marketplace Trend Sample",
-        supplierReliability: "Unverified — Pending supplier gram-weight check",
-        researchDate: "2026-12-10",
-        description: "Winter thermal tights engineered with warm interior fleece lining that mimics sheer hosiery."
-      },
-      {
-        id: "TVL-CAND-03",
-        sku: "TVL-KIT-03",
-        name: "3-Blade Rotary Cheese Grater & Vegetable Slicer",
-        category: "Home & Kitchen",
-        verified: false,
-        statusLabel: "Unverified — Suction Base & FDA Material Check Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 6.80,
-        shippingCost: 5.90,
-        stock: 0,
-        variants: ["Emerald Green", "Crisp White"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "Unverified (Est. 8–14 days)",
-        demandEvidence: "Priority US marketplace candidate #3; top kitchen utility seller across Amazon & TikTok Shop.",
-        marketplaceSource: "US Marketplace Trend Sample",
-        supplierReliability: "Unverified — Pending volumetric shipping quote",
-        researchDate: "2026-12-10",
-        description: "Countertop suction-lock hand-crank rotary drum grater with three interchangeable stainless-steel blades."
-      },
-      {
-        id: "TVL-CAND-04",
-        sku: "TVL-AUT-04",
-        name: "Leather Car Seat Gap-Filler Organizer (2-Pack)",
-        category: "Automotive & Car Care",
-        verified: false,
-        statusLabel: "Unverified — Supplier Stock Confirmation Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 4.90,
-        shippingCost: 4.80,
-        stock: 0,
-        variants: ["Carbon Black", "Saddle Brown"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #4; steady evergreen automotive accessory demand.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified",
-        researchDate: "2026-12-10",
-        description: "Universal console gap organizer with dedicated phone slot, coin tray, and charging cable pass-through."
-      },
-      {
-        id: "TVL-CAND-05",
-        sku: "TVL-TRV-05",
-        name: "Water-Resistant Electronics Cable Travel Organizer",
-        category: "Travel Accessories",
-        verified: false,
-        statusLabel: "Unverified — Supplier Link Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 3.60,
-        shippingCost: 3.40,
-        stock: 0,
-        variants: ["Charcoal Grey", "Navy Blue"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #5; lightweight, low-return-rate travel essential.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified",
-        researchDate: "2026-12-10",
-        description: "Double-layer padded tech pouch with elastic loops and mesh pockets for chargers, power banks, and SD cards."
-      },
-      {
-        id: "TVL-CAND-06",
-        sku: "TVL-HOM-06",
-        name: "USB-C Rechargeable Digital Fabric Lint Remover",
-        category: "Useful Everyday Products",
-        verified: false,
-        statusLabel: "Unverified — Battery Air-Freight Check Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 4.75,
-        shippingCost: 4.25,
-        stock: 0,
-        variants: ["White & Champagne Gold"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #6; strong seasonal knitwear maintenance demand.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified",
-        researchDate: "2026-12-10",
-        description: "6-leaf stainless steel rotary fabric shaver with LED battery indicator and detachable lint catcher."
-      },
-      {
-        id: "TVL-CAND-07",
-        sku: "TVL-STM-07",
-        name: "Portable Foldable Handheld Garment Steamer",
-        category: "Home & Kitchen",
-        verified: false,
-        statusLabel: "Unverified — Regional Voltage (110V vs 220V) Lock",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 11.50,
-        shippingCost: 7.80,
-        stock: 0,
-        variants: ["110V US Plug", "220V UK/EU/NG Plug"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #7; MUST separate 110V (US/CA) and 220V (UK/NG/EU/AU) SKUs before activation.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified — Critical voltage compliance required",
-        researchDate: "2026-12-10",
-        description: "Rapid-heat travel garment steamer with foldable handle and ceramic soleplate."
-      },
-      {
-        id: "TVL-CAND-08",
-        sku: "TVL-CLN-08",
-        name: "Cordless Electric Spin Scrubber (7 Brush Heads)",
-        category: "Furniture & Household",
-        verified: false,
-        statusLabel: "Unverified — Oversize Volumetric Freight Audit",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 14.20,
-        shippingCost: 11.50,
-        stock: 0,
-        variants: ["White/Grey Telescopic"],
-        destinations: ["US", "UK", "CA", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #8; high demand, but box length triggers volumetric shipping surcharges.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified",
-        researchDate: "2026-12-10",
-        description: "IPX7 waterproof motorized bathroom and tile scrubber with extendable handle and interchangeable brush heads."
-      },
-      {
-        id: "TVL-CAND-09",
-        sku: "TVL-TMB-09",
-        name: "40oz Vacuum-Insulated Stainless Travel Tumbler",
-        category: "Outdoor & Lifestyle",
-        verified: false,
-        statusLabel: "Unverified — Dent-Proof Packaging Audit Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 6.40,
-        shippingCost: 5.80,
-        stock: 0,
-        variants: ["Matte Cream", "Sage Green", "Obsidian"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #9; consistent hydration lifestyle demand.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified",
-        researchDate: "2026-12-10",
-        description: "Double-wall 304 stainless steel insulated tumbler with ergonomic handle, straw lid, and cup-holder base."
-      },
-      {
-        id: "TVL-CAND-10",
-        sku: "TVL-CHP-10",
-        name: "Wireless Mini Electric Garlic & Food Chopper (250ml)",
-        category: "Home & Kitchen",
-        verified: false,
-        statusLabel: "Unverified — Supplier Stock Check Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 4.10,
-        shippingCost: 3.90,
-        stock: 0,
-        variants: ["White 250ml"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #10; compact everyday kitchen prep staple.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified",
-        researchDate: "2026-12-10",
-        description: "One-touch USB rechargeable mini food processor with triple stainless blades for garlic, herbs, and spices."
-      },
-      {
-        id: "TVL-CAND-11",
-        sku: "TVL-PET-11",
-        name: "Silicone Bristle Dog Paw Cleaner Cup",
-        category: "Pet Supplies",
-        verified: false,
-        statusLabel: "Unverified — Size Tier Selection Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 3.40,
-        shippingCost: 3.80,
-        stock: 0,
-        variants: ["Medium (Blue)", "Large (Teal)"],
-        destinations: ["US", "UK", "CA", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #11; strong pet-owner demand in US, UK, Canada & Australia.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified",
-        researchDate: "2026-12-10",
-        description: "Portable cylindrical cup lined with soft silicone bristles for cleaning muddy dog paws after walks."
-      },
-      {
-        id: "TVL-CAND-12",
-        sku: "TVL-FIT-12",
-        name: "5-Level Resistance Exercise Bands Set with Carry Bag",
-        category: "Sports & Fitness",
-        verified: false,
-        statusLabel: "Unverified — Supplier Verification Pending",
-        supplier: "CJdropshipping (Unconfirmed Supplier)",
-        supplierUrl: "https://cjdropshipping.com",
-        supplierCost: 3.20,
-        shippingCost: 3.10,
-        stock: 0,
-        variants: ["5-Band Standard Set"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "Unverified",
-        demandEvidence: "Handover candidate #12; ultra-lightweight high-margin fitness staple.",
-        marketplaceSource: "TAVUNELO Handover List",
-        supplierReliability: "Unverified",
-        researchDate: "2026-12-10",
-        description: "Set of five progressive-tension natural latex loop bands for home strength training, mobility, and rehab."
       }
     ];
 
@@ -451,13 +202,33 @@
     };
 
     function App() {
-      // Load persisted state from localStorage safely
       const [products, setProducts] = useState(() => {
         try {
           const saved = localStorage.getItem("tavunelo_products_v2");
           return saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
         } catch { return INITIAL_PRODUCTS; }
       });
+
+      const [lastScanTime, setLastScanTime] = useState(null);
+
+      // Auto-sync live products from GitHub Actions products.json
+      useEffect(() => {
+        fetch("./products.json?t=" + Date.now())
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data && Array.isArray(data.products) && data.products.length > 0) {
+              setProducts((prev) => {
+                const existingIds = new Set(prev.map((p) => p.id));
+                const freshLeads = data.products.filter((p) => !existingIds.has(p.id));
+                return freshLeads.length > 0 ? [...prev, ...freshLeads] : data.products;
+              });
+              if (data.lastUpdated) {
+                setLastScanTime(data.lastUpdated);
+              }
+            }
+          })
+          .catch(() => {});
+      }, []);
 
       const [orders, setOrders] = useState(() => {
         try {
@@ -488,13 +259,13 @@
       });
 
       // UI & Storefront States
-      const [viewMode, setViewMode] = useState("store"); // "store" | "admin"
-      const [adminTab, setAdminTab] = useState("overview"); // "overview" | "products" | "pricing" | "fulfilment" | "intelligence" | "seo_kyc"
+      const [viewMode, setViewMode] = useState("store");
+      const [adminTab, setAdminTab] = useState("overview");
       const [selectedMarket, setSelectedMarket] = useState(MARKETS[0]);
       const [selectedCurrency, setSelectedCurrency] = useState("USD");
       const [searchQuery, setSearchQuery] = useState("");
       const [selectedCategory, setSelectedCategory] = useState("All Categories");
-      const [verificationFilter, setVerificationFilter] = useState("all"); // "all" | "verified" | "unverified"
+      const [verificationFilter, setVerificationFilter] = useState("all");
       const [sortBy, setSortBy] = useState("verified_first");
 
       // Drawers & Modals
@@ -510,7 +281,7 @@
       const [toast, setToast] = useState(null);
 
       // Checkout Form State
-      const [checkoutStep, setCheckoutStep] = useState("cart"); // "cart" | "details" | "success"
+      const [checkoutStep, setCheckoutStep] = useState("cart");
       const [customerForm, setCustomerForm] = useState({
         name: "",
         email: "",
@@ -561,7 +332,23 @@
 
       // Automated Pricing & Unit Economics Calculator
       const calculateEconomics = (product) => {
-        const landedCost = Number(product.supplierCost || 0) + Number(product.shippingCost || 0);
+        const supplierCost = Number(product.supplierCost || 0);
+        const shippingCost = Number(product.shippingCost || 0);
+        const landedCost = supplierCost + shippingCost;
+
+        if (landedCost <= 0) {
+          return {
+            landedCost: 0,
+            retailUsd: 0,
+            paymentFees: 0,
+            refundReserve: 0,
+            estGrossProfit: 0,
+            estMarginPct: 0,
+            markupPct: 0,
+            pricePending: true
+          };
+        }
+
         let markupPct = pricingRules.defaultMarkupPct;
         if (product.category === "Electronics & Gadgets") markupPct = pricingRules.electronicsMarkupPct;
         if (product.category === "Fashion & Clothing") markupPct = pricingRules.fashionMarkupPct;
@@ -581,11 +368,13 @@
           refundReserve,
           estGrossProfit,
           estMarginPct,
-          markupPct
+          markupPct,
+          pricePending: false
         };
       };
 
       const formatPrice = (usdAmount, currencyCode = selectedCurrency) => {
+        if (usdAmount <= 0) return "Price Pending";
         const cur = CURRENCIES[currencyCode] || CURRENCIES.USD;
         const converted = usdAmount * cur.rate;
         if (currencyCode === "NGN") {
@@ -594,7 +383,6 @@
         return `${cur.symbol}${converted.toFixed(2)}`;
       };
 
-      // Filtered & Sorted Catalogue
       const filteredProducts = useMemo(() => {
         return products
           .filter((p) => {
@@ -625,7 +413,6 @@
           });
       }, [products, selectedCategory, verificationFilter, searchQuery, sortBy, pricingRules]);
 
-      // Cart Actions (Strictly blocked for unverified or zero-stock products)
       const addToCart = (product, variantOverride = null) => {
         if (!product.verified || product.stock <= 0) {
           notify("Blocked: Product is awaiting supplier verification before customer checkout.", "error");
@@ -684,7 +471,6 @@
         };
       }, [cart, products, pricingRules]);
 
-      // Process Customer Order (Test Mode Checkout)
       const handlePlaceOrder = (e) => {
         e.preventDefault();
         if (cartTotals.items.length === 0) return;
@@ -725,7 +511,6 @@
           }))
         };
 
-        // Deduct verified stock
         setProducts((prev) =>
           prev.map((p) => {
             const orderedQty = newOrder.items
@@ -745,7 +530,6 @@
         notify(`Order ${orderId} confirmed in Test Mode!`, "success");
       };
 
-      // Supplier Fulfilment Dispatch (Enforces Funded Supplier Wallet Guardrail)
       const handleDispatchToSupplier = (orderId) => {
         const order = orders.find((o) => o.id === orderId);
         if (!order) return;
@@ -785,7 +569,6 @@
         notify(`Order ${orderId} marked as Refunded.`, "info");
       };
 
-      // Toggle Product Verification Status
       const toggleProductVerification = (productId) => {
         setProducts((prev) =>
           prev.map((p) => {
@@ -832,6 +615,7 @@
           marketplaceSource: newCandidate.marketplaceSource.trim(),
           supplierReliability: "Pending supplier audit",
           researchDate: new Date().toISOString().slice(0, 10),
+          image: "",
           description: newCandidate.description.trim() || "International retail product candidate queued for supplier and freight verification."
         };
         setProducts((prev) => [created, ...prev]);
@@ -851,7 +635,6 @@
         notify(`Added "${created.name}" to verification queue.`, "success");
       };
 
-      // Export Financial CSV
       const exportOrdersCsv = () => {
         const headers = ["OrderID", "Date", "Customer", "Destination", "PaymentStatus", "FulfilmentStatus", "RetailUSD", "SupplierCostUSD", "EstGrossProfitUSD", "Tracking"];
         const rows = orders.map((o) => [
@@ -875,7 +658,6 @@
         a.click();
       };
 
-      // Export Google Merchant Center Feed CSV (Only Verified Products)
       const exportMerchantFeedCsv = () => {
         const verifiedItems = products.filter((p) => p.verified && p.stock > 0);
         const headers = ["id", "title", "description", "availability", "condition", "price", "link", "brand", "google_product_category"];
@@ -902,7 +684,6 @@
         a.click();
       };
 
-      // Financial Metrics Summary
       const metrics = useMemo(() => {
         const activeOrders = orders.filter((o) => o.paymentStatus !== "Refunded");
         const refundedOrders = orders.filter((o) => o.paymentStatus === "Refunded");
@@ -938,7 +719,6 @@
 
       return (
         <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
-          {/* Toast Notification */}
           {toast && (
             <div className={`fixed bottom-5 right-5 z-50 max-w-md px-4 py-3 rounded-xl shadow-2xl border flex items-center gap-3 text-sm font-medium ${
               toast.type === "error"
@@ -965,7 +745,6 @@
               </div>
 
               <div className="flex items-center gap-3">
-                {/* Destination Selector */}
                 <label className="flex items-center gap-1.5 text-slate-300">
                   <span className="text-slate-400">Ship to:</span>
                   <select
@@ -983,7 +762,6 @@
                   </select>
                 </label>
 
-                {/* Display Currency Selector */}
                 <label className="flex items-center gap-1.5 text-slate-300">
                   <span className="text-slate-400">Display:</span>
                   <select
@@ -1003,7 +781,6 @@
           {/* Main Brand Navigation Header */}
           <header className="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
             <div className="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
-              {/* Brand Wordmark */}
               <button
                 onClick={() => setViewMode("store")}
                 className="flex items-center gap-3 text-left group"
@@ -1020,11 +797,14 @@
                       Global Retail
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400">Tah-voo-neh-loh • Verified International Sourcing</p>
+                  <p className="text-[11px] text-slate-400">
+                    {lastScanTime
+                      ? `Live Auto-Scan Synced • ${new Date(lastScanTime).toLocaleDateString()}`
+                      : "Tah-voo-neh-loh • Verified International Sourcing"}
+                  </p>
                 </div>
               </button>
 
-              {/* Search Bar (Storefront Mode) */}
               {viewMode === "store" && (
                 <div className="flex-1 max-w-md order-3 md:order-2 w-full">
                   <div className="relative">
@@ -1035,14 +815,13 @@
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search verified products, SKUs, or categories..."
+                      placeholder="Search verified products, SKUs, or trends..."
                       className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
                     />
                   </div>
                 </div>
               )}
 
-              {/* Action Controls */}
               <div className="flex items-center gap-2 order-2 md:order-3">
                 <button
                   onClick={() => setTrackModalOpen(true)}
@@ -1097,19 +876,18 @@
           {/* ================= STOREFRONT VIEW ================= */}
           {viewMode === "store" && (
             <main className="flex-1">
-              {/* Hero Banner */}
               <section className="border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
                 <div className="max-w-7xl mx-auto px-4 py-10 md:py-14 grid md:grid-cols-12 gap-8 items-center">
                   <div className="md:col-span-8 space-y-4">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
                       <Icon name="ShieldCheck" className="w-4 h-4" />
-                      <span>Strict Product Verification Active — Zero Unverified Checkout</span>
+                      <span>Automated Trend Scanning Active — Zero Unverified Checkout</span>
                     </div>
                     <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
                       Everyday Global Essentials, <span className="text-amber-400">Verified Before You Buy.</span>
                     </h1>
                     <p className="text-slate-300 text-sm md:text-base max-w-2xl leading-relaxed">
-                      TAVUNELO curates trending electronics, homeware, travel gear, and lifestyle products from verified international fulfilment partners—with transparent pricing and tracked delivery to <strong>{selectedMarket.name}</strong>.
+                      TAVUNELO scans global demand signals daily and curates verified electronics, homeware, travel gear, and lifestyle products from international fulfilment partners—with transparent pricing and tracked delivery to <strong>{selectedMarket.name}</strong>.
                     </p>
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <button
@@ -1127,7 +905,6 @@
                     </div>
                   </div>
 
-                  {/* Honest Currency & Market Card */}
                   <div className="md:col-span-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-amber-400">Active Destination</span>
@@ -1137,7 +914,7 @@
                     <p className="text-xs text-slate-400 leading-relaxed">{selectedMarket.taxNote}</p>
                     <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
                       <div>• Display Currency: <strong className="text-slate-200">{selectedCurrency}</strong> (Indicative rate)</div>
-                      <div>• Checkout Settlement: <strong className="text-slate-200">USD / NGN</strong> (Test Mode Active)</div>
+                      <div>• Daily Auto-Scanner: <strong className={lastScanTime ? "text-emerald-400" : "text-slate-200"}>{lastScanTime ? "Synced" : "Active"}</strong></div>
                     </div>
                   </div>
                 </div>
@@ -1228,34 +1005,45 @@
                               : "bg-slate-900/40 border-slate-800/60"
                           }`}
                         >
-                          <div className="p-5 space-y-3">
-                            {/* Top Status Badges */}
-                            <div className="flex items-start justify-between gap-2">
-                              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-                                product.verified
-                                  ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                                  : "bg-amber-500/10 text-amber-300 border border-amber-500/30"
-                              }`}>
-                                <Icon name={product.verified ? "CheckCircle2" : "Clock"} className="w-3.5 h-3.5" />
-                                {product.verified ? "Verified & In Stock" : "Verification Pending"}
-                              </span>
+                          {/* Product Image Slot */}
+                          <div className="h-44 bg-slate-950 border-b border-slate-800/80 relative flex items-center justify-center overflow-hidden">
+                            {product.image ? (
+                              <img
+                                src={product.image}
+                                alt={product.name}
+                                className="w-full h-full object-cover hover:scale-105 transition duration-300"
+                              />
+                            ) : (
+                              <div className="flex flex-col items-center justify-center gap-2 text-slate-600 p-4 text-center">
+                                <Icon name="Package" className="w-8 h-8 text-slate-700" />
+                                <span className="text-[11px] font-medium">
+                                  {product.verified ? "Verified Supplier SKU" : "Auto-Scanned Trend Signal"}
+                                </span>
+                              </div>
+                            )}
+                            <button
+                              onClick={() => toggleWishlist(product.id)}
+                              className="absolute top-3 right-3 p-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-700/60 transition"
+                              title="Save to Wishlist"
+                            >
+                              <Icon name="Heart" className={`w-4 h-4 ${isWishlisted ? "text-rose-500 fill-rose-500" : ""}`} />
+                            </button>
+                            <span className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md ${
+                              product.verified
+                                ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/40"
+                                : "bg-amber-950/90 text-amber-300 border border-amber-500/40"
+                            }`}>
+                              <Icon name={product.verified ? "CheckCircle2" : "Clock"} className="w-3.5 h-3.5" />
+                              {product.verified ? "Verified & In Stock" : "Verification Pending"}
+                            </span>
+                          </div>
 
-                              <button
-                                onClick={() => toggleWishlist(product.id)}
-                                className="p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 transition"
-                                title="Save to Wishlist"
-                              >
-                                <Icon name="Heart" className={`w-4 h-4 ${isWishlisted ? "text-rose-500 fill-rose-500" : ""}`} />
-                              </button>
-                            </div>
-
-                            {/* Category & SKU */}
+                          <div className="p-5 space-y-3 flex-1">
                             <div className="flex items-center justify-between text-[11px] text-slate-400">
                               <span>{product.category}</span>
                               <span className="font-mono">{product.sku}</span>
                             </div>
 
-                            {/* Product Title */}
                             <h2
                               onClick={() => {
                                 setDetailProduct(product);
@@ -1270,7 +1058,6 @@
                               {product.description}
                             </p>
 
-                            {/* Variants & Destination Check */}
                             <div className="pt-2 space-y-1.5 text-xs">
                               <div className="flex flex-wrap gap-1">
                                 {product.variants.map((v) => (
@@ -1290,18 +1077,17 @@
                             </div>
                           </div>
 
-                          {/* Card Footer: Price & Action */}
                           <div className="px-5 py-4 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between gap-3">
                             <div>
-                              <div className="text-lg font-extrabold text-white">
+                              <div className={`text-lg font-extrabold ${econ.pricePending ? "text-amber-400 text-sm" : "text-white"}`}>
                                 {formatPrice(econ.retailUsd)}
                               </div>
-                              {selectedCurrency !== "USD" && (
+                              {!econ.pricePending && selectedCurrency !== "USD" && (
                                 <div className="text-[10px] text-slate-400">
                                   Approx. ${econ.retailUsd.toFixed(2)} USD • Incl. shipping
                                 </div>
                               )}
-                              {selectedCurrency === "USD" && (
+                              {!econ.pricePending && selectedCurrency === "USD" && (
                                 <div className="text-[10px] text-slate-400">
                                   Tracked international shipping included
                                 </div>
@@ -1319,7 +1105,7 @@
                                 Details
                               </button>
 
-                              {product.verified && product.stock > 0 ? (
+                              {product.verified && product.stock > 0 && !econ.pricePending ? (
                                 <button
                                   onClick={() => addToCart(product)}
                                   className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition"
@@ -1349,14 +1135,17 @@
           {/* ================= OWNER COMMAND CENTER ================= */}
           {viewMode === "admin" && (
             <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
-              {/* Owner Header Banner */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">
                       OWNER OPERATIONS CENTER
                     </span>
-                    <span className="text-xs text-slate-400">Auto-saved locally in browser</span>
+                    <span className="text-xs text-slate-400">
+                      {lastScanTime
+                        ? `Last Auto-Scan: ${new Date(lastScanTime).toLocaleString()}`
+                        : "Auto-saved locally in browser"}
+                    </span>
                   </div>
                   <h1 className="text-2xl font-extrabold text-white mt-1">TAVUNELO Automation & Fulfilment Control</h1>
                   <p className="text-xs text-slate-400 mt-0.5">
@@ -1364,7 +1153,6 @@
                   </p>
                 </div>
 
-                {/* Supplier Wallet Guardrail Widget */}
                 <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 flex items-center gap-4">
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-slate-400">CJ Supplier Wallet</div>
@@ -1383,7 +1171,6 @@
                 </div>
               </div>
 
-              {/* Admin Navigation Tabs */}
               <div className="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
                 {[
                   { id: "overview", label: "1. Financial & Exception Queue", icon: "BarChart3" },
@@ -1408,7 +1195,6 @@
                 ))}
               </div>
 
-              {/* TAB 1: FINANCIAL OVERVIEW */}
               {adminTab === "overview" && (
                 <div className="space-y-6">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -1434,7 +1220,6 @@
                     </div>
                   </div>
 
-                  {/* Human Attention Exception Queue */}
                   <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h2 className="text-base font-bold text-white flex items-center gap-2">
@@ -1472,7 +1257,6 @@
                 </div>
               )}
 
-              {/* TAB 2: PRODUCT VERIFICATION & MANAGEMENT */}
               {adminTab === "products" && (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
                   <div className="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
@@ -1530,11 +1314,17 @@
                                   className="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white"
                                 />
                               </td>
-                              <td className="p-3.5 font-bold text-white">${econ.retailUsd.toFixed(2)}</td>
+                              <td className="p-3.5 font-bold text-white">
+                                {econ.pricePending ? "Pending" : `$${econ.retailUsd.toFixed(2)}`}
+                              </td>
                               <td className="p-3.5">
-                                <span className={`font-bold ${econ.estMarginPct >= pricingRules.minGrossMarginPct ? "text-emerald-400" : "text-rose-400"}`}>
-                                  ${econ.estGrossProfit.toFixed(2)} ({econ.estMarginPct.toFixed(0)}%)
-                                </span>
+                                {econ.pricePending ? (
+                                  <span className="text-slate-500">—</span>
+                                ) : (
+                                  <span className={`font-bold ${econ.estMarginPct >= pricingRules.minGrossMarginPct ? "text-emerald-400" : "text-rose-400"}`}>
+                                    ${econ.estGrossProfit.toFixed(2)} ({econ.estMarginPct.toFixed(0)}%)
+                                  </span>
+                                )}
                               </td>
                               <td className="p-3.5">
                                 <input
@@ -1565,7 +1355,6 @@
                 </div>
               )}
 
-              {/* TAB 3: AUTOMATED PRICING ENGINE */}
               {adminTab === "pricing" && (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-3xl space-y-5">
                   <div>
@@ -1636,7 +1425,6 @@
                 </div>
               )}
 
-              {/* TAB 4: SUPPLIER FULFILMENT PIPELINE */}
               {adminTab === "fulfilment" && (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1707,7 +1495,6 @@
                 </div>
               )}
 
-              {/* TAB 5: PRODUCT INTELLIGENCE DOSSIER BUILDER */}
               {adminTab === "intelligence" && (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
                   <div>
@@ -1819,20 +1606,19 @@
                 </div>
               )}
 
-              {/* TAB 6: SEO & NIGERIAN PAYMENT ONBOARDING ROADMAP */}
               {adminTab === "seo_kyc" && (
                 <div className="grid md:grid-cols-2 gap-6 text-xs">
                   <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
                     <h2 className="text-base font-bold text-white">Zero-Cost Nigerian Payment Setup (No Virtual Office Needed)</h2>
                     <p className="text-slate-300 leading-relaxed">
-                      Do <strong>not</strong> pay for expensive virtual office retainers (like CubeHub's corporate deposits) before generating revenue. Instead, use legitimate Starter / Individual Merchant tiers designed for Nigerian online businesses operating from a residential address:
+                      Do <strong>not</strong> pay for expensive virtual office retainers before generating revenue. Use Starter / Individual Merchant tiers designed for Nigerian online businesses operating from a residential address:
                     </p>
                     <div className="space-y-3">
                       <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
                         <div className="font-bold text-amber-400">1. Paystack Starter Business (Recommended First Step)</div>
                         <p className="text-slate-400 mt-1">
                           • <strong>Eligibility:</strong> No CAC registration required up to ₦2,000,000 cumulative volume.<br/>
-                          • <strong>Address Requirement:</strong> Enter your real residential address in Nigeria and upload a matching utility bill (electricity/water/waste) or bank statement showing that residential address.<br/>
+                          • <strong>Address Requirement:</strong> Enter your real residential address in Nigeria and upload a matching utility bill or bank statement.<br/>
                           • <strong>International Cards:</strong> Supports Visa/Mastercard international payments once international processing is requested after activation.
                         </p>
                       </div>
@@ -1923,6 +1709,12 @@
                   </button>
                 </div>
 
+                {detailProduct.image && (
+                  <div className="rounded-xl overflow-hidden border border-slate-800 h-56 bg-slate-950">
+                    <img src={detailProduct.image} alt={detailProduct.name} className="w-full h-full object-cover" />
+                  </div>
+                )}
+
                 <div className={`p-3 rounded-xl border text-xs ${
                   detailProduct.verified
                     ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-200"
@@ -1963,10 +1755,12 @@
                     <div className="text-2xl font-extrabold text-white">
                       {formatPrice(calculateEconomics(detailProduct).retailUsd)}
                     </div>
-                    <div className="text-[11px] text-slate-400">Tracked international delivery included</div>
+                    <div className="text-[11px] text-slate-400">
+                      {calculateEconomics(detailProduct).pricePending ? "Awaiting supplier pricing" : "Tracked international delivery included"}
+                    </div>
                   </div>
 
-                  {detailProduct.verified && detailProduct.stock > 0 ? (
+                  {detailProduct.verified && detailProduct.stock > 0 && !calculateEconomics(detailProduct).pricePending ? (
                     <button
                       onClick={() => {
                         addToCart(detailProduct, selectedVariant);
