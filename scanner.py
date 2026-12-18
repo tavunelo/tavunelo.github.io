@@ -1,127 +1,109 @@
 import json
-import urllib.request
-import xml.etree.ElementTree as ET
+import os
 from datetime import datetime, timezone
+import urllib.request
 
-PRODUCTS_FILE = "products.json"
+AUTH_URL = "https://developers.cjdropshipping.com/api2.0/v1/authentication/getAccessToken"
+LIST_URL = "https://developers.cjdropshipping.com/api2.0/v1/product/list"
+OUTPUT_FILE = "products.json"
 
-# Baseline curated TAVUNELO catalogue (preserved on every scan)
-BASE_PRODUCTS = [
-    {
-        "id": "TVL-CJ-166959",
-        "sku": "TVL-FAN-01",
-        "name": "USB Handheld Mini Foldable Fan (5-Speed LED Display)",
-        "category": "Electronics & Gadgets",
-        "verified": True,
-        "statusLabel": "Verified CJ Lead — Checkout Ready",
-        "supplier": "CJdropshipping",
-        "supplierUrl": "https://cjdropshipping.com/product/usb-handheld-mini-fan-foldable-portable-neck-hanging-fans-5-speed-usb-rechargeable-fan-with-display-screen-p-1669594923043139584.html",
-        "supplierCost": 4.85,
-        "shippingCost": 4.10,
-        "stock": 340,
-        "variants": ["White", "Midnight Navy", "Blush Pink"],
-        "destinations": ["US", "UK", "CA", "NG", "EU", "AU"],
-        "deliveryEstimate": "6–12 business days",
-        "demandEvidence": "Direct CJdropshipping lead #1669594923043139584.",
-        "marketplaceSource": "CJdropshipping",
-        "supplierReliability": "Verified CJ Warehouse SKU",
-        "researchDate": "2026-12-18",
-        "image": "",
-        "description": "Compact 90-degree foldable USB-C rechargeable personal fan with LED display."
-    },
-    {
-        "id": "TVL-CJ-177425",
-        "sku": "TVL-FAN-02",
-        "name": "180° Folding Hanging Neck & Desktop Turbo Mini Fan",
-        "category": "Outdoor & Lifestyle",
-        "verified": True,
-        "statusLabel": "Verified CJ Lead — Checkout Ready",
-        "supplier": "CJdropshipping",
-        "supplierUrl": "https://cjdropshipping.com/product/hanging-neck-outdoor-180-degree-folding-desktop-mini-fan-hand-held-folding-high-speed-powerful-turbo-fan-p-1774256177698840576.html",
-        "supplierCost": 5.40,
-        "shippingCost": 4.35,
-        "stock": 215,
-        "variants": ["Arctic White", "Slate Grey"],
-        "destinations": ["US", "UK", "CA", "NG", "EU", "AU"],
-        "deliveryEstimate": "7–13 business days",
-        "demandEvidence": "Direct CJdropshipping lead #1774256177698840576.",
-        "marketplaceSource": "CJdropshipping",
-        "supplierReliability": "Verified CJ Warehouse SKU",
-        "researchDate": "2026-12-18",
-        "image": "",
-        "description": "Hands-free 180-degree articulating turbo fan for neck, desk, or handheld use."
-    },
-    {
-        "id": "TVL-CJ-240626",
-        "sku": "TVL-FAN-03",
-        "name": "High-Speed Stepless Control Outdoor Jet Turbo Fan",
-        "category": "Electronics & Gadgets",
-        "verified": True,
-        "statusLabel": "Verified CJ Lead — Checkout Ready",
-        "supplier": "CJdropshipping",
-        "supplierUrl": "https://cjdropshipping.com/product/handheld-violent-fan-high-speed-stepless-speed-control-outdoor-usb-fan-p-2406260404091616900.html",
-        "supplierCost": 9.20,
-        "shippingCost": 5.10,
-        "stock": 128,
-        "variants": ["Titanium Grey", "Matte Black"],
-        "destinations": ["US", "UK", "CA", "NG", "EU", "AU"],
-        "deliveryEstimate": "7–14 business days",
-        "demandEvidence": "Direct CJdropshipping lead #2406260404091616900.",
-        "marketplaceSource": "CJdropshipping",
-        "supplierReliability": "Verified CJ Warehouse SKU",
-        "researchDate": "2026-12-18",
-        "image": "",
-        "description": "Brushless high-velocity pocket air duster and personal cooling fan."
-    }
-]
 
-def fetch_google_trends(geo="US", limit=5):
-    url = f"https://trends.google.com/trending/rss?geo={geo}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    items = []
+def post_json(url: str, payload: dict, token: str | None = None) -> dict:
+    data = json.dumps(payload).encode("utf-8")
+    headers = {"Content-Type": "application/json"}
+    if token:
+        headers["CJ-Access-Token"] = token
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def load_existing_products(path: str) -> list[dict]:
+    if not os.path.exists(path):
+        return []
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            xml_data = resp.read()
-        root = ET.fromstring(xml_data)
-        for item in root.findall("./channel/item")[:limit]:
-            title = item.findtext("title")
-            if title:
-                items.append({
-                    "id": f"TVL-TREND-{geo}-{abs(hash(title)) % 100000}",
-                    "sku": f"TRD-{geo}-{len(items)+1:02d}",
-                    "name": f"Trending Lead: {title.strip()}",
-                    "category": "Useful Everyday Products",
-                    "verified": False,
-                    "statusLabel": "Unverified — Auto-Scanned Trend Signal",
-                    "supplier": "Pending Supplier Verification",
-                    "supplierUrl": "https://cjdropshipping.com",
-                    "supplierCost": 0.0,
-                    "shippingCost": 0.0,
-                    "stock": 0,
-                    "variants": ["Standard"],
-                    "destinations": ["US", "UK", "CA", "NG", "EU", "AU"],
-                    "deliveryEstimate": "Unverified",
-                    "demandEvidence": f"Detected in Google Trends ({geo}) RSS feed.",
-                    "marketplaceSource": f"Google Trends RSS ({geo})",
-                    "supplierReliability": "Unverified — Awaiting supplier sourcing",
-                    "researchDate": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                    "image": "",
-                    "description": f"Live search trend detected in {geo}. Review supplier availability and pricing before activating."
-                })
-    except Exception as e:
-        print(f"Trend fetch skipped for {geo}: {e}")
-    return items
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            return data
+        if isinstance(data, dict) and isinstance(data.get("products"), list):
+            return data["products"]
+    except (OSError, json.JSONDecodeError):
+        pass
+    return []
 
-def main():
-    trends = fetch_google_trends("US", 4) + fetch_google_trends("NG", 2)
+
+def fetch_cj_products(api_key: str, page_size: int = 12) -> list[dict]:
+    auth = post_json(AUTH_URL, {"apiKey": api_key})
+    token = (auth.get("data") or {}).get("accessToken")
+    if not token:
+        raise RuntimeError(f"CJ auth failed: {auth.get('message') or auth}")
+
+    listing = post_json(
+        LIST_URL,
+        {"pageNum": 1, "pageSize": page_size},
+        token=token,
+    )
+    records = ((listing.get("data") or {}).get("list")) or []
+    products = []
+
+    for item in records:
+        raw_price = item.get("sellPrice") or item.get("productPrice")
+        try:
+            wholesale = float(raw_price)
+        except (TypeError, ValueError):
+            wholesale = 0.0
+
+        image = (item.get("productImage") or "").strip()
+        title = (item.get("productNameEn") or item.get("productName") or "").strip()
+        sku = (item.get("productSku") or item.get("pid") or "").strip()
+        if not title or not sku:
+            continue
+
+        verified = wholesale > 0 and bool(image)
+        retail_price = round(wholesale * 2.0, 2) if verified else 0.0
+
+        products.append({
+            "id": sku,
+            "title": title,
+            "image": image,
+            "price": retail_price,
+            "price_label": f"${retail_price:.2f}" if verified else "Price Pending",
+            "wholesale_cost": wholesale,
+            "status": "Verified & In Stock" if verified else "Verification Pending",
+            "source": "cjdropshipping_api",
+        })
+
+    return products
+
+
+def main() -> None:
+    api_key = os.environ.get("CJ_API_KEY", "").strip()
+    existing = load_existing_products(OUTPUT_FILE)
+
+    synced_products = existing
+    source_mode = "preserved_existing"
+
+    if api_key:
+        try:
+            fetched = fetch_cj_products(api_key)
+            if fetched:
+                synced_products = fetched
+                source_mode = "cj_api"
+        except Exception as exc:
+            print(f"CJ API sync skipped ({exc}); keeping existing catalog.")
+
     payload = {
-        "lastUpdated": datetime.now(timezone.utc).isoformat(),
-        "totalProducts": len(BASE_PRODUCTS) + len(trends),
-        "products": BASE_PRODUCTS + trends
+        "synced_at": datetime.now(timezone.utc).isoformat(),
+        "source": source_mode,
+        "products": synced_products,
     }
-    with open(PRODUCTS_FILE, "w", encoding="utf-8") as f:
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"Saved {payload['totalProducts']} entries to {PRODUCTS_FILE}")
+
+    print(f"Wrote {len(synced_products)} products ({source_mode}).")
+
 
 if __name__ == "__main__":
     main()
