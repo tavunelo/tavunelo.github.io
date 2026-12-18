@@ -1,0 +1,31 @@
+name: TAVUNELO Daily Trend Scanner
+
+on:
+  schedule:
+    - cron: "30 6 * * *" # 7:30 AM Lagos time (WAT = UTC+1)
+  workflow_dispatch: # Allows manual testing from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run TAVUNELO scanner
+        run: python scanner.py
+
+      - name: Commit updated products.json
+        run: |
+          git config user.name "tavunelo-bot"
+          git config user.email "bot@tavunelo.github.io"
+          git add products.json
+          git diff --staged --quiet || (git commit -m "Auto-update products.json from daily scan" && git push)
