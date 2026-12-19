@@ -4,14 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TAVUNELO — International Online Retail & Global Sourcing</title>
-  <meta name="description" content="TAVUNELO is an international online retail storefront delivering verified everyday essentials, electronics, homeware, and lifestyle products across the US, UK, Canada, Nigeria, EU, and Australia." />
+  <meta name="description" content="TAVUNELO is an international online retail storefront delivering verified everyday essentials, electronics, homeware, seasonal gifts, and lifestyle products across the US, UK, Canada, Nigeria, EU, and Australia." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tavunelo.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TAVUNELO" />
+  <meta property="og:title" content="TAVUNELO — International Online Retail & Global Sourcing" />
+  <meta property="og:description" content="Verified everyday essentials, seasonal gifts, electronics, and homeware shipped worldwide." />
+  <meta property="og:url" content="https://tavunelo.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script id="tavunelo-jsonld" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "TAVUNELO",
+      "url": "https://tavunelo.github.io/",
+      "description": "Independent international online retail storefront delivering verified everyday essentials worldwide."
+    }
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Inter', sans-serif; }
@@ -25,7 +40,6 @@
   <script type="text/babel">
     const { useState, useEffect, useMemo, useRef } = React;
 
-    // Clean Lucide SVG Icon Component for Single-File Browser Execution
     const Icon = ({ name, className = "w-4 h-4" }) => {
       const ref = useRef(null);
       useEffect(() => {
@@ -41,7 +55,6 @@
       return <span ref={ref} className="inline-flex items-center justify-center shrink-0" aria-hidden="true" />;
     };
 
-    // Priority Markets & Currencies (Separating Display Currency vs Settlement Currency)
     const MARKETS = [
       { code: "US", name: "United States", flag: "🇺🇸", defaultCurrency: "USD", transit: "6–11 business days", taxNote: "US import duty exempt under $800 de minimis threshold." },
       { code: "UK", name: "United Kingdom", flag: "🇬🇧", defaultCurrency: "GBP", transit: "6–10 business days", taxNote: "UK VAT may apply at border depending on consignment value." },
@@ -78,7 +91,13 @@
       "Useful Everyday Products"
     ];
 
-    // Initial Baseline Products (Fallback if products.json has not loaded yet)
+    const QUICK_CHIPS = [
+      { id: "all", label: "All Curated" },
+      { id: "christmas", label: "Holiday & Christmas" },
+      { id: "gift", label: "Gift Ideas" },
+      { id: "portable", label: "Portable & Travel" }
+    ];
+
     const INITIAL_PRODUCTS = [
       {
         id: "TVL-CJ-166959",
@@ -97,54 +116,11 @@
         deliveryEstimate: "6–12 business days",
         demandEvidence: "Direct CJdropshipping lead #1669594923043139584; consistent warm-weather & travel search volume.",
         marketplaceSource: "CJdropshipping / Amazon Seasonal Movers",
-        supplierReliability: "Verified CJ Warehouse SKU (98.4% dispatch rate)",
+        supplierReliability: "Verified CJ Warehouse SKU",
         researchDate: "2026-12-10",
         image: "",
+        tags: ["portable", "gift", "travel"],
         description: "Compact 90-degree foldable USB-C rechargeable personal fan with real-time digital battery/speed display and detachable neck lanyard."
-      },
-      {
-        id: "TVL-CJ-177425",
-        sku: "TVL-FAN-02",
-        name: "180° Folding Hanging Neck & Desktop Turbo Mini Fan",
-        category: "Outdoor & Lifestyle",
-        verified: true,
-        statusLabel: "Verified CJ Lead — Checkout Ready",
-        supplier: "CJdropshipping",
-        supplierUrl: "https://cjdropshipping.com/product/hanging-neck-outdoor-180-degree-folding-desktop-mini-fan-hand-held-folding-high-speed-powerful-turbo-fan-p-1774256177698840576.html",
-        supplierCost: 5.40,
-        shippingCost: 4.35,
-        stock: 215,
-        variants: ["Arctic White", "Slate Grey"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "7–13 business days",
-        demandEvidence: "Direct CJdropshipping lead #1774256177698840576; strong commuter & outdoor event demand.",
-        marketplaceSource: "CJdropshipping / TikTok Summer & Commute Trends",
-        supplierReliability: "Verified CJ Warehouse SKU",
-        researchDate: "2026-12-10",
-        image: "",
-        description: "Hands-free 180-degree articulating turbo fan designed to hang comfortably around the neck, fold onto an office desk, or carry handheld."
-      },
-      {
-        id: "TVL-CJ-240626",
-        sku: "TVL-FAN-03",
-        name: "High-Speed Stepless Control Outdoor Jet Turbo Fan",
-        category: "Electronics & Gadgets",
-        verified: true,
-        statusLabel: "Verified CJ Lead — Checkout Ready",
-        supplier: "CJdropshipping",
-        supplierUrl: "https://cjdropshipping.com/product/handheld-violent-fan-high-speed-stepless-speed-control-outdoor-usb-fan-p-2406260404091616900.html",
-        supplierCost: 9.20,
-        shippingCost: 5.10,
-        stock: 128,
-        variants: ["Titanium Grey", "Matte Black"],
-        destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-        deliveryEstimate: "7–14 business days",
-        demandEvidence: "Direct CJdropshipping lead #2406260404091616900; viral high-RPM brushless blower utility trend.",
-        marketplaceSource: "CJdropshipping / Cross-Border Gadget Index",
-        supplierReliability: "Verified CJ Warehouse SKU",
-        researchDate: "2026-12-10",
-        image: "",
-        description: "Brushless high-velocity pocket air duster and personal cooling fan with stepless rotary dial control and USB-C fast charging."
       }
     ];
 
@@ -201,7 +177,6 @@
       }
     };
 
-    // Normalizes any product record so missing fields never crash rendering
     function normalizeProduct(p, idx, fallbackSource = "products.json") {
       if (!p || typeof p !== "object") return null;
       const safeId = String(p.id || p.sku || `TVL-SYNC-${idx + 1}`).trim();
@@ -216,6 +191,7 @@
         ? p.destinations.map((d) => String(d))
         : ["US", "UK", "CA", "NG", "EU", "AU"];
 
+      const tags = Array.isArray(p.tags) ? p.tags.map((t) => String(t).toLowerCase()) : [];
       const verified = Boolean(p.verified);
       const supplierCost = Number(p.supplierCost ?? p.wholesale_cost ?? 0);
       const shippingCost = Number(p.shippingCost ?? 0);
@@ -237,12 +213,14 @@
         stock: Number.isFinite(stock) ? stock : 0,
         variants,
         destinations,
-        deliveryEstimate: String(p.deliveryEstimate || "7–14 business days (Pending confirmation)"),
+        deliveryEstimate: String(p.deliveryEstimate || "7–14 business days"),
         demandEvidence: String(p.demandEvidence || "Synced from products.json"),
         marketplaceSource: String(p.marketplaceSource || fallbackSource),
-        supplierReliability: String(p.supplierReliability || "Pending verification"),
+        supplierReliability: String(p.supplierReliability || "Live CJ API Feed"),
         researchDate: String(p.researchDate || new Date().toISOString().slice(0, 10)),
         image: String(p.image || ""),
+        tags,
+        searchKeywords: String(p.searchKeywords || `${safeName} ${tags.join(" ")}`).toLowerCase(),
         description: String(p.description || "International retail product candidate queued for verification.")
       };
     }
@@ -262,9 +240,10 @@
       });
 
       const [lastScanTime, setLastScanTime] = useState(null);
+      const [syncingFeed, setSyncingFeed] = useState(false);
 
-      // Auto-sync live products from GitHub Pages products.json (replaces stale cache safely)
-      useEffect(() => {
+      const loadLiveCatalog = (showToast = false) => {
+        setSyncingFeed(true);
         fetch("./products.json?t=" + Date.now())
           .then((res) => (res.ok ? res.json() : null))
           .then((data) => {
@@ -280,22 +259,33 @@
               const normalized = rawList
                 .map((p, idx) => normalizeProduct(p, idx, sourceLabel))
                 .filter(Boolean);
-
-              if (normalized.length > 0) {
-                setProducts(normalized);
-              }
+              if (normalized.length > 0) setProducts(normalized);
             }
-
             if (!Array.isArray(data) && (data.lastUpdated || data.synced_at)) {
               setLastScanTime(data.lastUpdated || data.synced_at);
             }
+            if (showToast) notify(`Synced ${rawList.length} catalog items from products.json.`, "success");
           })
-          .catch(() => {});
+          .catch(() => {
+            if (showToast) notify("Could not refresh products.json right now.", "error");
+          })
+          .finally(() => setSyncingFeed(false));
+      };
+
+      useEffect(() => {
+        loadLiveCatalog(false);
       }, []);
 
       const [orders, setOrders] = useState(() => {
         try {
           const saved = localStorage.getItem("tavunelo_orders_v2");
+          return saved ? JSON.parse(saved) : [];
+        } catch { return []; }
+      });
+
+      const [sourcingRequests, setSourcingRequests] = useState(() => {
+        try {
+          const saved = localStorage.getItem("tavunelo_requests_v1");
           return saved ? JSON.parse(saved) : [];
         } catch { return []; }
       });
@@ -321,17 +311,17 @@
         } catch { return []; }
       });
 
-      // UI & Storefront States
       const [viewMode, setViewMode] = useState("store");
       const [adminTab, setAdminTab] = useState("overview");
       const [selectedMarket, setSelectedMarket] = useState(MARKETS[0]);
       const [selectedCurrency, setSelectedCurrency] = useState("USD");
       const [searchQuery, setSearchQuery] = useState("");
       const [selectedCategory, setSelectedCategory] = useState("All Categories");
+      const [activeChip, setActiveChip] = useState("all");
       const [verificationFilter, setVerificationFilter] = useState("all");
       const [sortBy, setSortBy] = useState("verified_first");
+      const [visibleCount, setVisibleCount] = useState(12);
 
-      // Drawers & Modals
       const [cart, setCart] = useState([]);
       const [cartOpen, setCartOpen] = useState(false);
       const [wishlistOpen, setWishlistOpen] = useState(false);
@@ -343,7 +333,6 @@
       const [contactOpen, setContactOpen] = useState(false);
       const [toast, setToast] = useState(null);
 
-      // Checkout Form State
       const [checkoutStep, setCheckoutStep] = useState("cart");
       const [customerForm, setCustomerForm] = useState({
         name: "",
@@ -356,7 +345,8 @@
       });
       const [lastOrder, setLastOrder] = useState(null);
 
-      // New Product Intelligence Candidate Form
+      const [requestForm, setRequestForm] = useState({ query: "", email: "", market: "US" });
+
       const [newCandidate, setNewCandidate] = useState({
         name: "",
         category: "Useful Everyday Products",
@@ -367,17 +357,19 @@
         stock: "100",
         variants: "Standard",
         demandEvidence: "",
-        marketplaceSource: "Amazon Movers & Shakers",
+        marketplaceSource: "CJdropshipping / Google Trends",
         description: ""
       });
 
-      // Persist changes automatically
       useEffect(() => {
         try { localStorage.setItem("tavunelo_products_v2", JSON.stringify(products)); } catch {}
       }, [products]);
       useEffect(() => {
         try { localStorage.setItem("tavunelo_orders_v2", JSON.stringify(orders)); } catch {}
       }, [orders]);
+      useEffect(() => {
+        try { localStorage.setItem("tavunelo_requests_v1", JSON.stringify(sourcingRequests)); } catch {}
+      }, [sourcingRequests]);
       useEffect(() => {
         try { localStorage.setItem("tavunelo_pricing_v2", JSON.stringify(pricingRules)); } catch {}
       }, [pricingRules]);
@@ -388,19 +380,31 @@
         try { localStorage.setItem("tavunelo_wishlist_v2", JSON.stringify(wishlist)); } catch {}
       }, [wishlist]);
 
+      // Deep-link support (?product=SKU)
+      useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const skuParam = params.get("product");
+        if (skuParam && products.length > 0) {
+          const match = products.find(
+            (p) => p.sku.toLowerCase() === skuParam.toLowerCase() || p.id.toLowerCase() === skuParam.toLowerCase()
+          );
+          if (match) {
+            setDetailProduct(match);
+            setSelectedVariant(match.variants[0] || "Standard");
+          }
+        }
+      }, [products]);
+
       const notify = (msg, type = "info") => {
         setToast({ msg, type });
         setTimeout(() => setToast(null), 4000);
       };
 
       const resetLocalCatalogCache = () => {
-        try {
-          localStorage.removeItem("tavunelo_products_v2");
-        } catch {}
+        try { localStorage.removeItem("tavunelo_products_v2"); } catch {}
         window.location.reload();
       };
 
-      // Automated Pricing & Unit Economics Calculator
       const calculateEconomics = (product) => {
         const supplierCost = Number(product.supplierCost || 0);
         const shippingCost = Number(product.shippingCost || 0);
@@ -408,14 +412,8 @@
 
         if (landedCost <= 0) {
           return {
-            landedCost: 0,
-            retailUsd: 0,
-            paymentFees: 0,
-            refundReserve: 0,
-            estGrossProfit: 0,
-            estMarginPct: 0,
-            markupPct: 0,
-            pricePending: true
+            landedCost: 0, retailUsd: 0, paymentFees: 0, refundReserve: 0,
+            estGrossProfit: 0, estMarginPct: 0, markupPct: 0, pricePending: true
           };
         }
 
@@ -427,19 +425,12 @@
         const retailUsd = Math.max(landedCost + 4, Math.ceil(rawRetail) - 0.01);
         const paymentFees = retailUsd * (pricingRules.paymentFeePct / 100) + pricingRules.paymentFixedUsd;
         const refundReserve = retailUsd * (pricingRules.refundReservePct / 100);
-        const totalCost = landedCost + paymentFees + refundReserve;
-        const estGrossProfit = retailUsd - totalCost;
+        const estGrossProfit = retailUsd - landedCost - paymentFees - refundReserve;
         const estMarginPct = retailUsd > 0 ? (estGrossProfit / retailUsd) * 100 : 0;
 
         return {
-          landedCost,
-          retailUsd,
-          paymentFees,
-          refundReserve,
-          estGrossProfit,
-          estMarginPct,
-          markupPct,
-          pricePending: false
+          landedCost, retailUsd, paymentFees, refundReserve,
+          estGrossProfit, estMarginPct, markupPct, pricePending: false
         };
       };
 
@@ -447,9 +438,7 @@
         if (usdAmount <= 0) return "Price Pending";
         const cur = CURRENCIES[currencyCode] || CURRENCIES.USD;
         const converted = usdAmount * cur.rate;
-        if (currencyCode === "NGN") {
-          return `${cur.symbol}${Math.round(converted).toLocaleString()}`;
-        }
+        if (currencyCode === "NGN") return `${cur.symbol}${Math.round(converted).toLocaleString()}`;
         return `${cur.symbol}${converted.toFixed(2)}`;
       };
 
@@ -459,14 +448,16 @@
             if (selectedCategory !== "All Categories" && p.category !== selectedCategory) return false;
             if (verificationFilter === "verified" && !p.verified) return false;
             if (verificationFilter === "unverified" && p.verified) return false;
+            if (activeChip !== "all") {
+              const hay = `${p.name} ${p.description} ${p.category} ${(p.tags || []).join(" ")} ${p.searchKeywords || ""}`.toLowerCase();
+              if (activeChip === "christmas" && !/(christmas|xmas|holiday|winter|gift)/.test(hay)) return false;
+              if (activeChip === "gift" && !/(gift|set|mini|portable|christmas)/.test(hay)) return false;
+              if (activeChip === "portable" && !/(portable|mini|foldable|usb|travel|pocket)/.test(hay)) return false;
+            }
             if (searchQuery.trim()) {
               const q = searchQuery.toLowerCase();
-              const match =
-                String(p.name || "").toLowerCase().includes(q) ||
-                String(p.category || "").toLowerCase().includes(q) ||
-                String(p.sku || "").toLowerCase().includes(q) ||
-                String(p.description || "").toLowerCase().includes(q);
-              if (!match) return false;
+              const hay = `${p.name} ${p.category} ${p.sku} ${p.description} ${(p.tags || []).join(" ")} ${p.searchKeywords || ""}`.toLowerCase();
+              if (!hay.includes(q)) return false;
             }
             return true;
           })
@@ -481,7 +472,38 @@
             if (sortBy === "price_desc") return priceB - priceA;
             return 0;
           });
-      }, [products, selectedCategory, verificationFilter, searchQuery, sortBy, pricingRules]);
+      }, [products, selectedCategory, verificationFilter, activeChip, searchQuery, sortBy, pricingRules]);
+
+      // Keep JSON-LD ItemList synced for search engines
+      useEffect(() => {
+        const el = document.getElementById("tavunelo-jsonld");
+        if (!el) return;
+        const verifiedItems = products.filter((p) => p.verified).slice(0, 20);
+        const ld = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "name": "TAVUNELO",
+              "url": "https://tavunelo.github.io/",
+              "description": "Independent international online retail storefront delivering verified everyday essentials worldwide."
+            },
+            {
+              "@type": "ItemList",
+              "numberOfItems": verifiedItems.length,
+              "itemListElement": verifiedItems.map((p, idx) => ({
+                "@type": "ListItem",
+                "position": idx + 1,
+                "url": `https://tavunelo.github.io/?product=${encodeURIComponent(p.sku)}`,
+                "name": p.name
+              }))
+            }
+          ]
+        };
+        el.textContent = JSON.stringify(ld);
+      }, [products]);
+
+      const visibleProducts = filteredProducts.slice(0, visibleCount);
 
       const addToCart = (product, variantOverride = null) => {
         if (!product.verified || product.stock <= 0) {
@@ -586,10 +608,7 @@
             const orderedQty = newOrder.items
               .filter((item) => item.productId === p.id)
               .reduce((sum, item) => sum + item.qty, 0);
-            if (orderedQty > 0) {
-              return { ...p, stock: Math.max(0, p.stock - orderedQty) };
-            }
-            return p;
+            return orderedQty > 0 ? { ...p, stock: Math.max(0, p.stock - orderedQty) } : p;
           })
         );
 
@@ -600,12 +619,35 @@
         notify(`Order ${orderId} confirmed in Test Mode!`, "success");
       };
 
+      const copyOrderSummary = (order) => {
+        const text = `TAVUNELO Order ${order.id} | ${order.customerName} | ${order.destinationMarket} | $${order.totalRetailUsd.toFixed(2)} USD | Items: ${order.items.map((i) => `${i.qty}x ${i.sku}`).join(", ")}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => notify("Order summary copied for your records.", "success"));
+        }
+      };
+
+      const handleRequestItem = (e) => {
+        e.preventDefault();
+        const term = (requestForm.query || searchQuery).trim();
+        if (!term) return;
+        const entry = {
+          id: `REQ-${Date.now().toString().slice(-5)}`,
+          query: term,
+          email: requestForm.email.trim() || "guest",
+          market: requestForm.market,
+          createdAt: new Date().toISOString()
+        };
+        setSourcingRequests((prev) => [entry, ...prev]);
+        setRequestForm({ query: "", email: "", market: selectedMarket.code });
+        notify(`Logged sourcing request for "${term}".`, "success");
+      };
+
       const handleDispatchToSupplier = (orderId) => {
         const order = orders.find((o) => o.id === orderId);
         if (!order) return;
         if (supplierWalletUsd < order.supplierCostUsd) {
           notify(
-            `Blocked: Insufficient CJdropshipping wallet balance ($${supplierWalletUsd.toFixed(2)} available vs $${order.supplierCostUsd.toFixed(2)} required). Fund wallet first.`,
+            `Blocked: Insufficient CJdropshipping wallet balance ($${supplierWalletUsd.toFixed(2)} vs $${order.supplierCostUsd.toFixed(2)}).`,
             "error"
           );
           return;
@@ -616,24 +658,17 @@
         setOrders((prev) =>
           prev.map((o) =>
             o.id === orderId
-              ? {
-                  ...o,
-                  fulfilmentStatus: "Fulfilled & In Transit",
-                  trackingNumber: tracking,
-                  supplierOrderRef: cjRef
-                }
+              ? { ...o, fulfilmentStatus: "Fulfilled & In Transit", trackingNumber: tracking, supplierOrderRef: cjRef }
               : o
           )
         );
-        notify(`Dispatched ${orderId} to supplier (${cjRef}). Tracking synced: ${tracking}`, "success");
+        notify(`Dispatched ${orderId} (${cjRef}). Tracking: ${tracking}`, "success");
       };
 
       const handleRefundOrder = (orderId) => {
         setOrders((prev) =>
           prev.map((o) =>
-            o.id === orderId
-              ? { ...o, paymentStatus: "Refunded", fulfilmentStatus: "Cancelled / Refunded" }
-              : o
+            o.id === orderId ? { ...o, paymentStatus: "Refunded", fulfilmentStatus: "Cancelled / Refunded" } : o
           )
         );
         notify(`Order ${orderId} marked as Refunded.`, "info");
@@ -648,9 +683,7 @@
               ...p,
               verified: nextVerified,
               stock: nextVerified && p.stock === 0 ? 100 : p.stock,
-              statusLabel: nextVerified
-                ? "Verified & Active — Checkout Enabled"
-                : "Paused — Verification Hold"
+              statusLabel: nextVerified ? "Verified & Active — Checkout Enabled" : "Paused — Verification Hold"
             };
           })
         );
@@ -658,9 +691,7 @@
       };
 
       const updateProductField = (productId, field, value) => {
-        setProducts((prev) =>
-          prev.map((p) => (p.id === productId ? { ...p, [field]: value } : p))
-        );
+        setProducts((prev) => prev.map((p) => (p.id === productId ? { ...p, [field]: value } : p)));
       };
 
       const handleAddCandidate = (e) => {
@@ -680,27 +711,21 @@
           stock: Math.max(0, parseInt(newCandidate.stock, 10) || 0),
           variants: newCandidate.variants.split(",").map((s) => s.trim()).filter(Boolean),
           destinations: ["US", "UK", "CA", "NG", "EU", "AU"],
-          deliveryEstimate: "7–13 business days (Pending confirmation)",
+          deliveryEstimate: "7–13 business days",
           demandEvidence: newCandidate.demandEvidence.trim() || "Added via TAVUNELO Product Intelligence Dossier.",
           marketplaceSource: newCandidate.marketplaceSource.trim(),
           supplierReliability: "Pending supplier audit",
           researchDate: new Date().toISOString().slice(0, 10),
           image: "",
-          description: newCandidate.description.trim() || "International retail product candidate queued for supplier and freight verification."
+          tags: [],
+          searchKeywords: newCandidate.name.trim().toLowerCase(),
+          description: newCandidate.description.trim() || "International retail product candidate queued for verification."
         };
         setProducts((prev) => [created, ...prev]);
         setNewCandidate({
-          name: "",
-          category: "Useful Everyday Products",
-          supplier: "CJdropshipping",
-          supplierUrl: "https://cjdropshipping.com",
-          supplierCost: "6.00",
-          shippingCost: "4.50",
-          stock: "100",
-          variants: "Standard",
-          demandEvidence: "",
-          marketplaceSource: "Amazon Movers & Shakers",
-          description: ""
+          name: "", category: "Useful Everyday Products", supplier: "CJdropshipping",
+          supplierUrl: "https://cjdropshipping.com", supplierCost: "6.00", shippingCost: "4.50",
+          stock: "100", variants: "Standard", demandEvidence: "", marketplaceSource: "CJdropshipping / Google Trends", description: ""
         });
         notify(`Added "${created.name}" to verification queue.`, "success");
       };
@@ -708,16 +733,8 @@
       const exportOrdersCsv = () => {
         const headers = ["OrderID", "Date", "Customer", "Destination", "PaymentStatus", "FulfilmentStatus", "RetailUSD", "SupplierCostUSD", "EstGrossProfitUSD", "Tracking"];
         const rows = orders.map((o) => [
-          o.id,
-          o.createdAt,
-          `"${o.customerName}"`,
-          o.destinationMarket,
-          o.paymentStatus,
-          o.fulfilmentStatus,
-          o.totalRetailUsd.toFixed(2),
-          o.supplierCostUsd.toFixed(2),
-          o.estGrossProfitUsd.toFixed(2),
-          o.trackingNumber || "UNASSIGNED"
+          o.id, o.createdAt, `"${o.customerName}"`, o.destinationMarket, o.paymentStatus, o.fulfilmentStatus,
+          o.totalRetailUsd.toFixed(2), o.supplierCostUsd.toFixed(2), o.estGrossProfitUsd.toFixed(2), o.trackingNumber || "UNASSIGNED"
         ]);
         const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
         const blob = new Blob([csv], { type: "text/csv" });
@@ -730,7 +747,7 @@
 
       const exportMerchantFeedCsv = () => {
         const verifiedItems = products.filter((p) => p.verified && p.stock > 0);
-        const headers = ["id", "title", "description", "availability", "condition", "price", "link", "brand", "google_product_category"];
+        const headers = ["id", "title", "description", "availability", "condition", "price", "link", "image_link", "brand", "google_product_category"];
         const rows = verifiedItems.map((p) => {
           const econ = calculateEconomics(p);
           return [
@@ -740,7 +757,8 @@
             "in_stock",
             "new",
             `${econ.retailUsd.toFixed(2)} USD`,
-            `https://tavunelo.github.io/?product=${p.sku}`,
+            `https://tavunelo.github.io/?product=${encodeURIComponent(p.sku)}`,
+            p.image || "",
             "TAVUNELO",
             `"${p.category}"`
           ];
@@ -760,20 +778,15 @@
         const pendingOrders = activeOrders.filter((o) => o.fulfilmentStatus === "Awaiting Supplier Dispatch");
         const fulfilledOrders = activeOrders.filter((o) => o.fulfilmentStatus === "Fulfilled & In Transit");
 
-        const totalRevenue = activeOrders.reduce((sum, o) => sum + o.totalRetailUsd, 0);
-        const totalSupplierCosts = activeOrders.reduce((sum, o) => sum + o.supplierCostUsd, 0);
-        const totalFees = activeOrders.reduce((sum, o) => sum + o.feesUsd, 0);
-        const estGrossProfit = activeOrders.reduce((sum, o) => sum + o.estGrossProfitUsd, 0);
-
         return {
           totalOrders: orders.length,
           pendingCount: pendingOrders.length,
           fulfilledCount: fulfilledOrders.length,
           refundedCount: refundedOrders.length,
-          totalRevenue,
-          totalSupplierCosts,
-          totalFees,
-          estGrossProfit,
+          totalRevenue: activeOrders.reduce((sum, o) => sum + o.totalRetailUsd, 0),
+          totalSupplierCosts: activeOrders.reduce((sum, o) => sum + o.supplierCostUsd, 0),
+          totalFees: activeOrders.reduce((sum, o) => sum + o.feesUsd, 0),
+          estGrossProfit: activeOrders.reduce((sum, o) => sum + o.estGrossProfitUsd, 0),
           verifiedSkuCount: products.filter((p) => p.verified).length,
           unverifiedSkuCount: products.filter((p) => !p.verified).length
         };
@@ -782,9 +795,7 @@
       const trackedOrderResult = useMemo(() => {
         if (!trackLookup.trim()) return null;
         const q = trackLookup.trim().toLowerCase();
-        return orders.find(
-          (o) => o.id.toLowerCase() === q || o.customerEmail.toLowerCase() === q
-        );
+        return orders.find((o) => o.id.toLowerCase() === q || o.customerEmail.toLowerCase() === q);
       }, [trackLookup, orders]);
 
       return (
@@ -802,7 +813,6 @@
             </div>
           )}
 
-          {/* Top Localization & Transparency Bar */}
           <div className="bg-slate-900 border-b border-slate-800/80 text-xs py-2 px-4">
             <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-slate-300">
@@ -826,9 +836,7 @@
                     }}
                     className="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none focus:border-amber-400"
                   >
-                    {MARKETS.map((m) => (
-                      <option key={m.code} value={m.code}>{m.flag} {m.name}</option>
-                    ))}
+                    {MARKETS.map((m) => <option key={m.code} value={m.code}>{m.flag} {m.name}</option>)}
                   </select>
                 </label>
 
@@ -839,38 +847,28 @@
                     onChange={(e) => setSelectedCurrency(e.target.value)}
                     className="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs text-amber-300 font-semibold focus:outline-none focus:border-amber-400"
                   >
-                    {Object.entries(CURRENCIES).map(([code, info]) => (
-                      <option key={code} value={code}>{info.label}</option>
-                    ))}
+                    {Object.entries(CURRENCIES).map(([code, info]) => <option key={code} value={code}>{info.label}</option>)}
                   </select>
                 </label>
               </div>
             </div>
           </div>
 
-          {/* Main Brand Navigation Header */}
           <header className="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
             <div className="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
-              <button
-                onClick={() => setViewMode("store")}
-                className="flex items-center gap-3 text-left group"
-              >
+              <button onClick={() => setViewMode("store")} className="flex items-center gap-3 text-left group">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-500/20">
                   T
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xl font-extrabold tracking-wider text-white group-hover:text-amber-400 transition">
-                      TAVUNELO
-                    </span>
+                    <span className="text-xl font-extrabold tracking-wider text-white group-hover:text-amber-400 transition">TAVUNELO</span>
                     <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 font-semibold">
                       Global Retail
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-400">
-                    {lastScanTime
-                      ? `Live Auto-Scan Synced • ${new Date(lastScanTime).toLocaleDateString()}`
-                      : "Tah-voo-neh-loh • Verified International Sourcing"}
+                    {lastScanTime ? `Live Auto-Scan Synced • ${new Date(lastScanTime).toLocaleDateString()}` : "Tah-voo-neh-loh • Verified International Sourcing"}
                   </p>
                 </div>
               </button>
@@ -884,8 +882,8 @@
                     <input
                       type="text"
                       value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search verified products, SKUs, or trends..."
+                      onChange={(e) => { setSearchQuery(e.target.value); setVisibleCount(12); }}
+                      placeholder="Search Christmas gifts, gadgets, SKUs, or trends..."
                       className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
                     />
                   </div>
@@ -893,49 +891,27 @@
               )}
 
               <div className="flex items-center gap-2 order-2 md:order-3">
-                <button
-                  onClick={() => setTrackModalOpen(true)}
-                  className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition"
-                >
+                <button onClick={() => setTrackModalOpen(true)} className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
                   <Icon name="PackageSearch" className="w-4 h-4 text-amber-400" />
                   <span className="hidden sm:inline">Track Order</span>
                 </button>
 
-                <button
-                  onClick={() => setWishlistOpen(true)}
-                  className="relative px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition"
-                  title="Wishlist"
-                >
+                <button onClick={() => setWishlistOpen(true)} className="relative px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition" title="Wishlist">
                   <Icon name="Heart" className="w-4 h-4 text-rose-400" />
                   {wishlist.length > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-bold">
-                      {wishlist.length}
-                    </span>
+                    <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">{wishlist.length}</span>
                   )}
                 </button>
 
-                <button
-                  onClick={() => {
-                    setCheckoutStep("cart");
-                    setCartOpen(true);
-                  }}
-                  className="relative px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white flex items-center gap-2 transition"
-                >
+                <button onClick={() => { setCheckoutStep("cart"); setCartOpen(true); }} className="relative px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white flex items-center gap-2 transition">
                   <Icon name="ShoppingBag" className="w-4 h-4 text-amber-400" />
                   <span>Bag</span>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold">
-                    {cartTotals.itemCount}
-                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold">{cartTotals.itemCount}</span>
                 </button>
 
-                <button
-                  onClick={() => setViewMode(viewMode === "store" ? "admin" : "store")}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition border ${
-                    viewMode === "admin"
-                      ? "bg-amber-500 text-slate-950 border-amber-400"
-                      : "bg-slate-900 hover:bg-slate-800 text-amber-300 border-amber-500/40"
-                  }`}
-                >
+                <button onClick={() => setViewMode(viewMode === "store" ? "admin" : "store")} className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition border ${
+                  viewMode === "admin" ? "bg-amber-500 text-slate-950 border-amber-400" : "bg-slate-900 hover:bg-slate-800 text-amber-300 border-amber-500/40"
+                }`}>
                   <Icon name={viewMode === "admin" ? "Store" : "LayoutDashboard"} className="w-4 h-4" />
                   <span>{viewMode === "admin" ? "View Storefront" : "Owner Dashboard"}</span>
                 </button>
@@ -943,7 +919,6 @@
             </div>
           </header>
 
-          {/* ================= STOREFRONT VIEW ================= */}
           {viewMode === "store" && (
             <main className="flex-1">
               <section className="border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
@@ -957,19 +932,13 @@
                       Everyday Global Essentials, <span className="text-amber-400">Verified Before You Buy.</span>
                     </h1>
                     <p className="text-slate-300 text-sm md:text-base max-w-2xl leading-relaxed">
-                      TAVUNELO scans global demand signals daily and curates verified electronics, homeware, travel gear, and lifestyle products from international fulfilment partners—with transparent pricing and tracked delivery to <strong>{selectedMarket.name}</strong>.
+                      TAVUNELO syncs verified electronics, seasonal gifts, homeware, and lifestyle products from CJdropshipping with transparent pricing and tracked delivery to <strong>{selectedMarket.name}</strong>.
                     </p>
                     <div className="flex flex-wrap items-center gap-3 pt-2">
-                      <button
-                        onClick={() => setVerificationFilter("verified")}
-                        className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20"
-                      >
+                      <button onClick={() => setVerificationFilter("verified")} className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20">
                         Shop Verified Products ({metrics.verifiedSkuCount})
                       </button>
-                      <button
-                        onClick={() => setVerificationFilter("all")}
-                        className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition"
-                      >
+                      <button onClick={() => setVerificationFilter("all")} className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition">
                         Inspect Full Pipeline ({products.length})
                       </button>
                     </div>
@@ -990,18 +959,31 @@
                 </div>
               </section>
 
-              {/* Category & Filter Controls */}
-              <section className="max-w-7xl mx-auto px-4 pt-8 pb-4">
+              <section className="max-w-7xl mx-auto px-4 pt-8 pb-4 space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {QUICK_CHIPS.map((chip) => (
+                    <button
+                      key={chip.id}
+                      onClick={() => { setActiveChip(chip.id); setVisibleCount(12); }}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition border ${
+                        activeChip === chip.id
+                          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/50"
+                          : "bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-200"
+                      }`}
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
                   <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin max-w-full">
                     {CATEGORIES.slice(0, 8).map((cat) => (
                       <button
                         key={cat}
-                        onClick={() => setSelectedCategory(cat)}
+                        onClick={() => { setSelectedCategory(cat); setVisibleCount(12); }}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
-                          selectedCategory === cat
-                            ? "bg-amber-500 text-slate-950"
-                            : "bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800"
+                          selectedCategory === cat ? "bg-amber-500 text-slate-950" : "bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800"
                         }`}
                       >
                         {cat}
@@ -1010,31 +992,15 @@
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <select
-                      value={selectedCategory}
-                      onChange={(e) => setSelectedCategory(e.target.value)}
-                      className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200"
-                    >
-                      {CATEGORIES.map((c) => (
-                        <option key={c} value={c}>{c}</option>
-                      ))}
+                    <select value={selectedCategory} onChange={(e) => { setSelectedCategory(e.target.value); setVisibleCount(12); }} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200">
+                      {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
                     </select>
-
-                    <select
-                      value={verificationFilter}
-                      onChange={(e) => setVerificationFilter(e.target.value)}
-                      className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200"
-                    >
+                    <select value={verificationFilter} onChange={(e) => { setVerificationFilter(e.target.value); setVisibleCount(12); }} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200">
                       <option value="all">All Statuses ({products.length})</option>
                       <option value="verified">Checkout Ready ({metrics.verifiedSkuCount})</option>
                       <option value="unverified">Awaiting Verification ({metrics.unverifiedSkuCount})</option>
                     </select>
-
-                    <select
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value)}
-                      className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200"
-                    >
+                    <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200">
                       <option value="verified_first">Sort: Verified First</option>
                       <option value="price_asc">Price: Low to High</option>
                       <option value="price_desc">Price: High to Low</option>
@@ -1043,208 +1009,147 @@
                 </div>
               </section>
 
-              {/* Product Grid */}
-              <section className="max-w-7xl mx-auto px-4 py-6">
-                {filteredProducts.length === 0 ? (
-                  <div className="text-center py-16 bg-slate-900/50 rounded-2xl border border-slate-800">
-                    <p className="text-slate-400 text-sm">No products match your current filter criteria.</p>
+              <section className="max-w-7xl mx-auto px-4 py-6 space-y-8">
+                {visibleProducts.length === 0 ? (
+                  <div className="text-center py-12 px-6 bg-slate-900/60 rounded-2xl border border-slate-800 max-w-xl mx-auto space-y-4">
+                    <p className="text-slate-200 text-sm font-semibold">No live products matched "{searchQuery || activeChip}".</p>
+                    <p className="text-xs text-slate-400">Request it below and TAVUNELO will queue it for supplier sourcing.</p>
+                    <form onSubmit={handleRequestItem} className="flex flex-col sm:flex-row gap-2">
+                      <input
+                        type="text"
+                        required
+                        value={requestForm.query || searchQuery}
+                        onChange={(e) => setRequestForm({ ...requestForm, query: e.target.value })}
+                        placeholder="Item you're looking for (e.g., Christmas LED lights)"
+                        className="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                      />
+                      <input
+                        type="email"
+                        value={requestForm.email}
+                        onChange={(e) => setRequestForm({ ...requestForm, email: e.target.value })}
+                        placeholder="Your email (optional)"
+                        className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                      />
+                      <button type="submit" className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">
+                        Request Item
+                      </button>
+                    </form>
                     <button
-                      onClick={() => {
-                        setSearchQuery("");
-                        setSelectedCategory("All Categories");
-                        setVerificationFilter("all");
-                      }}
-                      className="mt-3 px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold"
+                      onClick={() => { setSearchQuery(""); setActiveChip("all"); setSelectedCategory("All Categories"); setVerificationFilter("all"); }}
+                      className="text-xs text-amber-400 underline"
                     >
                       Reset Filters
                     </button>
                   </div>
                 ) : (
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {filteredProducts.map((product) => {
-                      const econ = calculateEconomics(product);
-                      const isWishlisted = wishlist.includes(product.id);
-                      const shipsToSelected = product.destinations.includes(selectedMarket.code);
+                  <>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {visibleProducts.map((product) => {
+                        const econ = calculateEconomics(product);
+                        const isWishlisted = wishlist.includes(product.id);
+                        const shipsToSelected = product.destinations.includes(selectedMarket.code);
 
-                      return (
-                        <article
-                          key={product.id}
-                          className={`rounded-2xl border flex flex-col justify-between transition overflow-hidden ${
-                            product.verified
-                              ? "bg-slate-900/90 border-slate-800 hover:border-amber-500/50"
-                              : "bg-slate-900/40 border-slate-800/60"
-                          }`}
-                        >
-                          {/* Product Image Slot */}
-                          <div className="h-44 bg-slate-950 border-b border-slate-800/80 relative flex items-center justify-center overflow-hidden">
-                            {product.image ? (
-                              <img
-                                src={product.image}
-                                alt={product.name}
-                                className="w-full h-full object-cover hover:scale-105 transition duration-300"
-                              />
-                            ) : (
-                              <div className="flex flex-col items-center justify-center gap-2 text-slate-600 p-4 text-center">
-                                <Icon name="Package" className="w-8 h-8 text-slate-700" />
-                                <span className="text-[11px] font-medium">
-                                  {product.verified ? "Verified Supplier SKU" : "Auto-Scanned Trend Signal"}
-                                </span>
-                              </div>
-                            )}
-                            <button
-                              onClick={() => toggleWishlist(product.id)}
-                              className="absolute top-3 right-3 p-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-700/60 transition"
-                              title="Save to Wishlist"
-                            >
-                              <Icon name="Heart" className={`w-4 h-4 ${isWishlisted ? "text-rose-500 fill-rose-500" : ""}`} />
-                            </button>
-                            <span className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md ${
-                              product.verified
-                                ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/40"
-                                : "bg-amber-950/90 text-amber-300 border border-amber-500/40"
-                            }`}>
-                              <Icon name={product.verified ? "CheckCircle2" : "Clock"} className="w-3.5 h-3.5" />
-                              {product.verified ? "Verified & In Stock" : "Verification Pending"}
-                            </span>
-                          </div>
-
-                          <div className="p-5 space-y-3 flex-1">
-                            <div className="flex items-center justify-between text-[11px] text-slate-400">
-                              <span>{product.category}</span>
-                              <span className="font-mono">{product.sku}</span>
+                        return (
+                          <article key={product.id} className={`rounded-2xl border flex flex-col justify-between transition overflow-hidden ${
+                            product.verified ? "bg-slate-900/90 border-slate-800 hover:border-amber-500/50" : "bg-slate-900/40 border-slate-800/60"
+                          }`}>
+                            <div className="h-44 bg-slate-950 border-b border-slate-800/80 relative flex items-center justify-center overflow-hidden">
+                              {product.image ? (
+                                <img src={product.image} alt={product.name} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition duration-300" />
+                              ) : (
+                                <div className="flex flex-col items-center justify-center gap-2 text-slate-600 p-4 text-center">
+                                  <Icon name="Package" className="w-8 h-8 text-slate-700" />
+                                  <span className="text-[11px] font-medium">{product.verified ? "Verified Supplier SKU" : "Auto-Scanned Trend Signal"}</span>
+                                </div>
+                              )}
+                              <button onClick={() => toggleWishlist(product.id)} className="absolute top-3 right-3 p-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-700/60 transition" title="Save to Wishlist">
+                                <Icon name="Heart" className={`w-4 h-4 ${isWishlisted ? "text-rose-500 fill-rose-500" : ""}`} />
+                              </button>
+                              <span className={`absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md ${
+                                product.verified ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/40" : "bg-amber-950/90 text-amber-300 border border-amber-500/40"
+                              }`}>
+                                <Icon name={product.verified ? "CheckCircle2" : "Clock"} className="w-3.5 h-3.5" />
+                                {product.verified ? "Verified & In Stock" : "Verification Pending"}
+                              </span>
                             </div>
 
-                            <h2
-                              onClick={() => {
-                                setDetailProduct(product);
-                                setSelectedVariant(product.variants[0] || "Standard");
-                              }}
-                              className="text-base font-bold text-white hover:text-amber-400 cursor-pointer leading-snug"
-                            >
-                              {product.name}
-                            </h2>
-
-                            <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                              {product.description}
-                            </p>
-
-                            <div className="pt-2 space-y-1.5 text-xs">
-                              <div className="flex flex-wrap gap-1">
-                                {product.variants.map((v) => (
-                                  <span key={v} className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px]">
-                                    {v}
-                                  </span>
-                                ))}
+                            <div className="p-5 space-y-3 flex-1">
+                              <div className="flex items-center justify-between text-[11px] text-slate-400">
+                                <span>{product.category}</span>
+                                <span className="font-mono">{product.sku}</span>
                               </div>
+                              <h2 onClick={() => { setDetailProduct(product); setSelectedVariant(product.variants[0] || "Standard"); }} className="text-base font-bold text-white hover:text-amber-400 cursor-pointer leading-snug">
+                                {product.name}
+                              </h2>
+                              <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">{product.description}</p>
                               <div className="text-[11px] text-slate-400 flex items-center gap-1.5 pt-1">
                                 <Icon name="Truck" className="w-3.5 h-3.5 text-slate-400" />
-                                <span>
-                                  {shipsToSelected
-                                    ? `Ships to ${selectedMarket.name} (${product.deliveryEstimate})`
-                                    : `Not yet verified for ${selectedMarket.name}`}
-                                </span>
+                                <span>{shipsToSelected ? `Ships to ${selectedMarket.name} (${product.deliveryEstimate})` : `Not yet verified for ${selectedMarket.name}`}</span>
                               </div>
                             </div>
-                          </div>
 
-                          <div className="px-5 py-4 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between gap-3">
-                            <div>
-                              <div className={`text-lg font-extrabold ${econ.pricePending ? "text-amber-400 text-sm" : "text-white"}`}>
-                                {formatPrice(econ.retailUsd)}
+                            <div className="px-5 py-4 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                              <div>
+                                <div className={`text-lg font-extrabold ${econ.pricePending ? "text-amber-400 text-sm" : "text-white"}`}>{formatPrice(econ.retailUsd)}</div>
+                                {!econ.pricePending && <div className="text-[10px] text-slate-400">Tracked shipping included</div>}
                               </div>
-                              {!econ.pricePending && selectedCurrency !== "USD" && (
-                                <div className="text-[10px] text-slate-400">
-                                  Approx. ${econ.retailUsd.toFixed(2)} USD • Incl. shipping
-                                </div>
-                              )}
-                              {!econ.pricePending && selectedCurrency === "USD" && (
-                                <div className="text-[10px] text-slate-400">
-                                  Tracked international shipping included
-                                </div>
-                              )}
-                            </div>
-
-                            <div className="flex items-center gap-2">
-                              <button
-                                onClick={() => {
-                                  setDetailProduct(product);
-                                  setSelectedVariant(product.variants[0] || "Standard");
-                                }}
-                                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition"
-                              >
-                                Details
-                              </button>
-
-                              {product.verified && product.stock > 0 && !econ.pricePending ? (
-                                <button
-                                  onClick={() => addToCart(product)}
-                                  className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition"
-                                >
-                                  Add to Bag
+                              <div className="flex items-center gap-2">
+                                <button onClick={() => { setDetailProduct(product); setSelectedVariant(product.variants[0] || "Standard"); }} className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
+                                  Details
                                 </button>
-                              ) : (
-                                <button
-                                  disabled
-                                  className="px-3 py-2 rounded-xl bg-slate-800/60 text-slate-500 text-xs font-semibold cursor-not-allowed border border-slate-800"
-                                  title="Activate this product in the Owner Dashboard after verifying supplier stock & specs"
-                                >
-                                  Locked
-                                </button>
-                              )}
+                                {product.verified && product.stock > 0 && !econ.pricePending ? (
+                                  <button onClick={() => addToCart(product)} className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
+                                    Add to Bag
+                                  </button>
+                                ) : (
+                                  <button disabled className="px-3 py-2 rounded-xl bg-slate-800/60 text-slate-500 text-xs font-semibold cursor-not-allowed border border-slate-800">
+                                    Locked
+                                  </button>
+                                )}
+                              </div>
                             </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+
+                    {filteredProducts.length > visibleCount && (
+                      <div className="text-center pt-2">
+                        <button onClick={() => setVisibleCount((c) => c + 12)} className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-amber-300 transition">
+                          Load More Products ({filteredProducts.length - visibleCount} remaining)
+                        </button>
+                      </div>
+                    )}
+                  </>
                 )}
               </section>
             </main>
           )}
 
-          {/* ================= OWNER COMMAND CENTER ================= */}
           {viewMode === "admin" && (
             <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">
-                      OWNER OPERATIONS CENTER
-                    </span>
-                    <span className="text-xs text-slate-400">
-                      {lastScanTime
-                        ? `Last Auto-Scan: ${new Date(lastScanTime).toLocaleString()}`
-                        : "Auto-saved locally in browser"}
-                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">OWNER OPERATIONS CENTER</span>
+                    <span className="text-xs text-slate-400">{lastScanTime ? `Last Auto-Scan: ${new Date(lastScanTime).toLocaleString()}` : "Auto-saved locally"}</span>
                   </div>
                   <h1 className="text-2xl font-extrabold text-white mt-1">TAVUNELO Automation & Fulfilment Control</h1>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Manage product verification gates, category markups, pre-funded CJdropshipping dispatch, and Nigerian payment onboarding.
-                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    onClick={resetLocalCatalogCache}
-                    className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition"
-                    title="Clear cached browser catalog and reload products.json"
-                  >
+                  <button onClick={() => loadLiveCatalog(true)} disabled={syncingFeed} className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-emerald-300 transition">
+                    {syncingFeed ? "Syncing..." : "Pull Live JSON"}
+                  </button>
+                  <button onClick={resetLocalCatalogCache} className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
                     Reset Local Cache
                   </button>
-
                   <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 flex items-center gap-4">
                     <div>
                       <div className="text-[11px] uppercase tracking-wider text-slate-400">CJ Supplier Wallet</div>
                       <div className="text-xl font-extrabold text-emerald-400">${supplierWalletUsd.toFixed(2)} USD</div>
-                      <div className="text-[10px] text-slate-500">Required before auto-fulfilment</div>
                     </div>
-                    <button
-                      onClick={() => {
-                        setSupplierWalletUsd((prev) => Number((prev + 100).toFixed(2)));
-                        notify("Added $100.00 test funding to CJdropshipping wallet.", "success");
-                      }}
-                      className="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
-                    >
+                    <button onClick={() => { setSupplierWalletUsd((prev) => Number((prev + 100).toFixed(2))); notify("Added $100.00 test funding.", "success"); }} className="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
                       + Top Up $100
                     </button>
                   </div>
@@ -1253,22 +1158,16 @@
 
               <div className="flex flex-wrap gap-2 border-b border-slate-800 pb-3">
                 {[
-                  { id: "overview", label: "1. Financial & Exception Queue", icon: "BarChart3" },
-                  { id: "products", label: `2. Product Verification (${products.length})`, icon: "PackageCheck" },
-                  { id: "pricing", label: "3. Pricing & Margin Rules", icon: "Calculator" },
-                  { id: "fulfilment", label: `4. Supplier Pipeline (${orders.length})`, icon: "Truck" },
-                  { id: "intelligence", label: "5. Product Intelligence", icon: "Sparkles" },
-                  { id: "seo_kyc", label: "6. SEO & Nigeria Payments Guide", icon: "ShieldAlert" }
+                  { id: "overview", label: "1. Overview & Demand", icon: "BarChart3" },
+                  { id: "products", label: `2. Verification (${products.length})`, icon: "PackageCheck" },
+                  { id: "pricing", label: "3. Pricing Rules", icon: "Calculator" },
+                  { id: "fulfilment", label: `4. Orders (${orders.length})`, icon: "Truck" },
+                  { id: "intelligence", label: "5. Add Candidate", icon: "Sparkles" },
+                  { id: "seo_kyc", label: "6. SEO & Payments", icon: "ShieldAlert" }
                 ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setAdminTab(tab.id)}
-                    className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition ${
-                      adminTab === tab.id
-                        ? "bg-amber-500 text-slate-950"
-                        : "bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800"
-                    }`}
-                  >
+                  <button key={tab.id} onClick={() => setAdminTab(tab.id)} className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition ${
+                    adminTab === tab.id ? "bg-amber-500 text-slate-950" : "bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800"
+                  }`}>
                     <Icon name={tab.icon} className="w-4 h-4" />
                     <span>{tab.label}</span>
                   </button>
@@ -1281,81 +1180,54 @@
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                       <div className="text-xs text-slate-400">Gross Customer Revenue</div>
                       <div className="text-2xl font-extrabold text-white mt-1">${metrics.totalRevenue.toFixed(2)}</div>
-                      <div className="text-[11px] text-slate-500 mt-1">{metrics.totalOrders} total orders recorded</div>
                     </div>
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                       <div className="text-xs text-slate-400">Supplier & Shipping Costs</div>
                       <div className="text-2xl font-extrabold text-amber-400 mt-1">${metrics.totalSupplierCosts.toFixed(2)}</div>
-                      <div className="text-[11px] text-slate-500 mt-1">Landed supplier fulfilment</div>
                     </div>
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                       <div className="text-xs text-slate-400">Estimated Gross Profit</div>
                       <div className="text-2xl font-extrabold text-emerald-400 mt-1">${metrics.estGrossProfit.toFixed(2)}</div>
-                      <div className="text-[11px] text-slate-500 mt-1">After est. fees & refund reserve</div>
                     </div>
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                       <div className="text-xs text-slate-400">Catalogue Readiness</div>
                       <div className="text-2xl font-extrabold text-white mt-1">{metrics.verifiedSkuCount} / {products.length}</div>
-                      <div className="text-[11px] text-slate-500 mt-1">{metrics.unverifiedSkuCount} locked awaiting audit</div>
                     </div>
                   </div>
 
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="text-base font-bold text-white flex items-center gap-2">
-                        <Icon name="BellRing" className="w-4 h-4 text-amber-400" />
-                        <span>Action & Exception Queue (Human Attention Needed)</span>
-                      </h2>
-                      <button
-                        onClick={exportOrdersCsv}
-                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5"
-                      >
-                        <Icon name="Download" className="w-3.5 h-3.5" />
-                        <span>Export Financial CSV</span>
-                      </button>
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 text-xs">
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-sm font-bold text-white">Customer Sourcing Requests ({sourcingRequests.length})</h2>
+                      <button onClick={exportOrdersCsv} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Export Orders CSV</button>
                     </div>
-
-                    <div className="space-y-2 text-xs">
-                      {metrics.pendingCount > 0 && (
-                        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 flex items-center justify-between">
-                          <span><strong>{metrics.pendingCount} Paid Order(s)</strong> awaiting supplier dispatch in Fulfilment Pipeline.</span>
-                          <button onClick={() => setAdminTab("fulfilment")} className="underline font-bold">Dispatch Now →</button>
-                        </div>
-                      )}
-                      {metrics.unverifiedSkuCount > 0 && (
-                        <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 flex items-center justify-between">
-                          <span><strong>{metrics.unverifiedSkuCount} Product Candidate(s)</strong> remain locked from customer checkout until supplier specs & shipping are verified.</span>
-                          <button onClick={() => setAdminTab("products")} className="text-amber-400 underline font-bold">Review SKUs →</button>
-                        </div>
-                      )}
-                      <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 flex items-center justify-between">
-                        <span><strong>Payment Gateway Status:</strong> Running in Test Mode. Complete Paystack Starter / Flutterwave residential onboarding for live payouts.</span>
-                        <button onClick={() => setAdminTab("seo_kyc")} className="text-amber-400 underline font-bold">View KYC Guide →</button>
+                    {sourcingRequests.length === 0 ? (
+                      <p className="text-slate-400">No zero-match shopper requests logged yet.</p>
+                    ) : (
+                      <div className="space-y-2">
+                        {sourcingRequests.map((r) => (
+                          <div key={r.id} className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                            <span><strong className="text-amber-300">{r.query}</strong> • Market: {r.market} • {r.email}</span>
+                            <span className="text-slate-500">{new Date(r.createdAt).toLocaleDateString()}</span>
+                          </div>
+                        ))}
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               )}
 
               {adminTab === "products" && (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-                  <div className="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h2 className="text-base font-bold text-white">Catalogue Verification & Unit Economics</h2>
-                      <p className="text-xs text-slate-400">Edit supplier costs or stock, and toggle Checkout Activation only after verifying supplier details.</p>
-                    </div>
-                  </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead className="bg-slate-950 text-slate-400 border-b border-slate-800">
                         <tr>
-                          <th className="p-3.5">Product & Supplier</th>
-                          <th className="p-3.5">Supplier Cost ($)</th>
-                          <th className="p-3.5">Shipping ($)</th>
-                          <th className="p-3.5">Auto Retail ($)</th>
-                          <th className="p-3.5">Est. Gross Profit</th>
+                          <th className="p-3.5">Product</th>
+                          <th className="p-3.5">Cost ($)</th>
+                          <th className="p-3.5">Ship ($)</th>
+                          <th className="p-3.5">Retail ($)</th>
                           <th className="p-3.5">Stock</th>
-                          <th className="p-3.5">Checkout Gate</th>
+                          <th className="p-3.5">Gate</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-800">
@@ -1366,64 +1238,14 @@
                               <td className="p-3.5 max-w-xs">
                                 <div className="font-bold text-white">{p.name}</div>
                                 <div className="text-[11px] text-slate-400">{p.sku} • {p.category}</div>
-                                <a
-                                  href={p.supplierUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="text-[11px] text-amber-400 hover:underline inline-flex items-center gap-1 mt-0.5"
-                                >
-                                  <span>{p.supplier}</span>
-                                  <Icon name="ExternalLink" className="w-3 h-3" />
-                                </a>
                               </td>
+                              <td className="p-3.5"><input type="number" step="0.01" value={p.supplierCost} onChange={(e) => updateProductField(p.id, "supplierCost", parseFloat(e.target.value) || 0)} className="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" /></td>
+                              <td className="p-3.5"><input type="number" step="0.01" value={p.shippingCost} onChange={(e) => updateProductField(p.id, "shippingCost", parseFloat(e.target.value) || 0)} className="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" /></td>
+                              <td className="p-3.5 font-bold text-white">{econ.pricePending ? "Pending" : `$${econ.retailUsd.toFixed(2)}`}</td>
+                              <td className="p-3.5"><input type="number" value={p.stock} onChange={(e) => updateProductField(p.id, "stock", parseInt(e.target.value, 10) || 0)} className="w-16 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white" /></td>
                               <td className="p-3.5">
-                                <input
-                                  type="number"
-                                  step="0.01"
-                                  value={p.supplierCost}
-                                  onChange={(e) => updateProductField(p.id, "supplierCost", parseFloat(e.target.value) || 0)}
-                                  className="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white"
-                                />
-                              </td>
-                              <td className="p-3.5">
-                                <input
-                                  type="number"
-                                  step="0.01"
-                                  value={p.shippingCost}
-                                  onChange={(e) => updateProductField(p.id, "shippingCost", parseFloat(e.target.value) || 0)}
-                                  className="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white"
-                                />
-                              </td>
-                              <td className="p-3.5 font-bold text-white">
-                                {econ.pricePending ? "Pending" : `$${econ.retailUsd.toFixed(2)}`}
-                              </td>
-                              <td className="p-3.5">
-                                {econ.pricePending ? (
-                                  <span className="text-slate-500">—</span>
-                                ) : (
-                                  <span className={`font-bold ${econ.estMarginPct >= pricingRules.minGrossMarginPct ? "text-emerald-400" : "text-rose-400"}`}>
-                                    ${econ.estGrossProfit.toFixed(2)} ({econ.estMarginPct.toFixed(0)}%)
-                                  </span>
-                                )}
-                              </td>
-                              <td className="p-3.5">
-                                <input
-                                  type="number"
-                                  value={p.stock}
-                                  onChange={(e) => updateProductField(p.id, "stock", parseInt(e.target.value, 10) || 0)}
-                                  className="w-16 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white"
-                                />
-                              </td>
-                              <td className="p-3.5">
-                                <button
-                                  onClick={() => toggleProductVerification(p.id)}
-                                  className={`px-3 py-1.5 rounded-lg font-bold transition ${
-                                    p.verified
-                                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30"
-                                      : "bg-amber-500 text-slate-950 hover:bg-amber-400"
-                                  }`}
-                                >
-                                  {p.verified ? "Active (Pause)" : "Verify & Activate"}
+                                <button onClick={() => toggleProductVerification(p.id)} className={`px-3 py-1.5 rounded-lg font-bold transition ${p.verified ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-amber-500 text-slate-950"}`}>
+                                  {p.verified ? "Active" : "Verify"}
                                 </button>
                               </td>
                             </tr>
@@ -1436,338 +1258,93 @@
               )}
 
               {adminTab === "pricing" && (
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-3xl space-y-5">
-                  <div>
-                    <h2 className="text-base font-bold text-white">Automated Category Markup & Fee Buffer Rules</h2>
-                    <p className="text-xs text-slate-400">
-                      Retail prices update automatically across the storefront while protecting against payment processing fees and refund exposure.
-                    </p>
-                  </div>
-
-                  <div className="grid sm:grid-cols-2 gap-4 text-xs">
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">General Store Markup (%)</span>
-                      <input
-                        type="number"
-                        value={pricingRules.defaultMarkupPct}
-                        onChange={(e) => setPricingRules({ ...pricingRules, defaultMarkupPct: parseFloat(e.target.value) || 0 })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Electronics & Gadgets Markup (%)</span>
-                      <input
-                        type="number"
-                        value={pricingRules.electronicsMarkupPct}
-                        onChange={(e) => setPricingRules({ ...pricingRules, electronicsMarkupPct: parseFloat(e.target.value) || 0 })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Fashion & Clothing Markup (%)</span>
-                      <input
-                        type="number"
-                        value={pricingRules.fashionMarkupPct}
-                        onChange={(e) => setPricingRules({ ...pricingRules, fashionMarkupPct: parseFloat(e.target.value) || 0 })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Payment Processing Fee Buffer (%)</span>
-                      <input
-                        type="number"
-                        step="0.1"
-                        value={pricingRules.paymentFeePct}
-                        onChange={(e) => setPricingRules({ ...pricingRules, paymentFeePct: parseFloat(e.target.value) || 0 })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Refund & Dispute Reserve (%)</span>
-                      <input
-                        type="number"
-                        step="0.1"
-                        value={pricingRules.refundReservePct}
-                        onChange={(e) => setPricingRules({ ...pricingRules, refundReservePct: parseFloat(e.target.value) || 0 })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Minimum Target Gross Margin (%)</span>
-                      <input
-                        type="number"
-                        value={pricingRules.minGrossMarginPct}
-                        onChange={(e) => setPricingRules({ ...pricingRules, minGrossMarginPct: parseFloat(e.target.value) || 0 })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                  </div>
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-3xl grid sm:grid-cols-2 gap-4 text-xs">
+                  <label className="space-y-1"><span className="text-slate-300 font-semibold">General Markup (%)</span><input type="number" value={pricingRules.defaultMarkupPct} onChange={(e) => setPricingRules({ ...pricingRules, defaultMarkupPct: parseFloat(e.target.value) || 0 })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" /></label>
+                  <label className="space-y-1"><span className="text-slate-300 font-semibold">Electronics Markup (%)</span><input type="number" value={pricingRules.electronicsMarkupPct} onChange={(e) => setPricingRules({ ...pricingRules, electronicsMarkupPct: parseFloat(e.target.value) || 0 })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" /></label>
+                  <label className="space-y-1"><span className="text-slate-300 font-semibold">Fashion Markup (%)</span><input type="number" value={pricingRules.fashionMarkupPct} onChange={(e) => setPricingRules({ ...pricingRules, fashionMarkupPct: parseFloat(e.target.value) || 0 })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" /></label>
+                  <label className="space-y-1"><span className="text-slate-300 font-semibold">Payment Fee Buffer (%)</span><input type="number" step="0.1" value={pricingRules.paymentFeePct} onChange={(e) => setPricingRules({ ...pricingRules, paymentFeePct: parseFloat(e.target.value) || 0 })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" /></label>
                 </div>
               )}
 
               {adminTab === "fulfilment" && (
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h2 className="text-base font-bold text-white">Order & CJdropshipping Fulfilment Pipeline</h2>
-                      <p className="text-xs text-slate-400">
-                        Orders require sufficient pre-funded supplier wallet balance before dispatching to CJdropshipping.
-                      </p>
-                    </div>
-                  </div>
-
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3 text-xs">
                   {orders.length === 0 ? (
-                    <div className="text-center py-12 bg-slate-950/60 rounded-xl border border-slate-800 text-xs text-slate-400">
-                      No customer orders recorded yet. Switch to the Storefront and place a Test Mode order to test end-to-end fulfilment.
+                    <div className="text-center py-10 text-slate-400">No orders yet.</div>
+                  ) : orders.map((order) => (
+                    <div key={order.id} className="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="font-mono font-bold text-amber-400">{order.id} • {order.fulfilmentStatus}</div>
+                        <div className="text-slate-300">{order.customerName} ({order.destinationMarket}) — ${order.totalRetailUsd.toFixed(2)}</div>
+                        {order.trackingNumber && <div className="text-emerald-400 font-mono">Tracking: {order.trackingNumber}</div>}
+                      </div>
+                      <div className="flex gap-2">
+                        <button onClick={() => copyOrderSummary(order)} className="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 font-semibold">Copy Alert</button>
+                        {order.fulfilmentStatus === "Awaiting Supplier Dispatch" && (
+                          <button onClick={() => handleDispatchToSupplier(order.id)} className="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold">Dispatch to CJ</button>
+                        )}
+                        {order.paymentStatus !== "Refunded" && (
+                          <button onClick={() => handleRefundOrder(order.id)} className="px-3 py-2 rounded-xl bg-slate-800 text-rose-300 font-semibold">Refund</button>
+                        )}
+                      </div>
                     </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {orders.map((order) => (
-                        <div key={order.id} className="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono font-bold text-amber-400 text-sm">{order.id}</span>
-                              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">{order.paymentStatus}</span>
-                              <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-200 font-semibold">{order.fulfilmentStatus}</span>
-                            </div>
-                            <div className="text-slate-300">
-                              <strong>{order.customerName}</strong> ({order.customerEmail}) • Destination: <strong>{order.destinationMarket}</strong>
-                            </div>
-                            <div className="text-slate-400">
-                              Items: {order.items.map((i) => `${i.qty}x ${i.name} (${i.variant})`).join(", ")}
-                            </div>
-                            {order.trackingNumber && (
-                              <div className="text-emerald-400 font-mono">
-                                Supplier Ref: {order.supplierOrderRef} • Tracking: {order.trackingNumber}
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="flex items-center gap-3">
-                            <div className="text-right">
-                              <div className="font-bold text-white">Paid: ${order.totalRetailUsd.toFixed(2)}</div>
-                              <div className="text-slate-400">Supplier Cost: ${order.supplierCostUsd.toFixed(2)}</div>
-                              <div className="text-emerald-400">Est. Gross Profit: ${order.estGrossProfitUsd.toFixed(2)}</div>
-                            </div>
-
-                            {order.fulfilmentStatus === "Awaiting Supplier Dispatch" && (
-                              <button
-                                onClick={() => handleDispatchToSupplier(order.id)}
-                                className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition"
-                              >
-                                Dispatch to CJ
-                              </button>
-                            )}
-
-                            {order.paymentStatus !== "Refunded" && (
-                              <button
-                                onClick={() => handleRefundOrder(order.id)}
-                                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 font-semibold transition"
-                              >
-                                Refund
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  ))}
                 </div>
               )}
 
               {adminTab === "intelligence" && (
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-                  <div>
-                    <h2 className="text-base font-bold text-white">Product Intelligence — Add Researched Candidate</h2>
-                    <p className="text-xs text-slate-400">
-                      Log verified demand evidence from Amazon Best Sellers, eBay trends, or CJdropshipping. New entries enter the catalogue locked until verified.
-                    </p>
-                  </div>
-
-                  <form onSubmit={handleAddCandidate} className="grid sm:grid-cols-2 gap-4 text-xs">
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Product Name *</span>
-                      <input
-                        type="text"
-                        required
-                        value={newCandidate.name}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, name: e.target.value })}
-                        placeholder="e.g., Magnetic Wireless Car Charger Mount"
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Category</span>
-                      <select
-                        value={newCandidate.category}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, category: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      >
-                        {CATEGORIES.filter((c) => c !== "All Categories").map((c) => (
-                          <option key={c} value={c}>{c}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Supplier Name</span>
-                      <input
-                        type="text"
-                        value={newCandidate.supplier}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, supplier: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Supplier Product URL</span>
-                      <input
-                        type="url"
-                        value={newCandidate.supplierUrl}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, supplierUrl: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Supplier Unit Cost ($ USD)</span>
-                      <input
-                        type="number"
-                        step="0.01"
-                        value={newCandidate.supplierCost}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, supplierCost: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Estimated Shipping Cost ($ USD)</span>
-                      <input
-                        type="number"
-                        step="0.01"
-                        value={newCandidate.shippingCost}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, shippingCost: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Variants (Comma-separated)</span>
-                      <input
-                        type="text"
-                        value={newCandidate.variants}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, variants: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="space-y-1">
-                      <span className="text-slate-300 font-semibold">Marketplace Research Source</span>
-                      <input
-                        type="text"
-                        value={newCandidate.marketplaceSource}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, marketplaceSource: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <label className="sm:col-span-2 space-y-1">
-                      <span className="text-slate-300 font-semibold">Demand Evidence & Verification Notes</span>
-                      <textarea
-                        rows="2"
-                        value={newCandidate.demandEvidence}
-                        onChange={(e) => setNewCandidate({ ...newCandidate, demandEvidence: e.target.value })}
-                        placeholder="Record observed search/sales signals, return risks, or voltage/sizing checks..."
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"
-                      />
-                    </label>
-                    <div className="sm:col-span-2">
-                      <button
-                        type="submit"
-                        className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition"
-                      >
-                        Add Candidate to Verification Queue
-                      </button>
-                    </div>
-                  </form>
-                </div>
+                <form onSubmit={handleAddCandidate} className="bg-slate-900 border border-slate-800 rounded-2xl p-6 grid sm:grid-cols-2 gap-4 text-xs">
+                  <input type="text" required value={newCandidate.name} onChange={(e) => setNewCandidate({ ...newCandidate, name: e.target.value })} placeholder="Product Name *" className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+                  <select value={newCandidate.category} onChange={(e) => setNewCandidate({ ...newCandidate, category: e.target.value })} className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    {CATEGORIES.filter((c) => c !== "All Categories").map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                  <input type="number" step="0.01" value={newCandidate.supplierCost} onChange={(e) => setNewCandidate({ ...newCandidate, supplierCost: e.target.value })} placeholder="Supplier Cost ($)" className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+                  <input type="number" step="0.01" value={newCandidate.shippingCost} onChange={(e) => setNewCandidate({ ...newCandidate, shippingCost: e.target.value })} placeholder="Shipping Cost ($)" className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+                  <button type="submit" className="sm:col-span-2 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Add Candidate to Verification Queue</button>
+                </form>
               )}
 
               {adminTab === "seo_kyc" && (
                 <div className="grid md:grid-cols-2 gap-6 text-xs">
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-                    <h2 className="text-base font-bold text-white">Zero-Cost Nigerian Payment Setup (No Virtual Office Needed)</h2>
-                    <p className="text-slate-300 leading-relaxed">
-                      Do <strong>not</strong> pay for expensive virtual office retainers before generating revenue. Use Starter / Individual Merchant tiers designed for Nigerian online businesses operating from a residential address:
-                    </p>
-                    <div className="space-y-3">
-                      <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                        <div className="font-bold text-amber-400">1. Paystack Starter Business (Recommended First Step)</div>
-                        <p className="text-slate-400 mt-1">
-                          • <strong>Eligibility:</strong> No CAC registration required up to ₦2,000,000 cumulative volume.<br/>
-                          • <strong>Address Requirement:</strong> Enter your real residential address in Nigeria and upload a matching utility bill or bank statement.<br/>
-                          • <strong>International Cards:</strong> Supports Visa/Mastercard international payments once international processing is requested after activation.
-                        </p>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-                        <div className="font-bold text-amber-400">2. Flutterwave Individual / Starter Account</div>
-                        <p className="text-slate-400 mt-1">
-                          • <strong>Eligibility:</strong> Accepts government ID (NIN slip/card, Voter's Card, or International Passport), BVN verification inside their official portal, and personal Nigerian bank account.<br/>
-                          • <strong>Currencies:</strong> Supports multi-currency checkout (USD, GBP, EUR, NGN) with NGN or domiciliary USD settlement.
-                        </p>
-                      </div>
-                    </div>
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <h2 className="text-base font-bold text-white">Google Merchant Center & Search Indexing</h2>
+                    <p className="text-slate-300">Export verified products as CSV for Google Merchant Center Free Listings and submit <code>https://tavunelo.github.io/</code> in Google Search Console.</p>
+                    <button onClick={exportMerchantFeedCsv} className="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Download Merchant Feed (.CSV)</button>
                   </div>
-
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-                    <h2 className="text-base font-bold text-white">Organic Discovery & Google Merchant Center Feed</h2>
-                    <p className="text-slate-300 leading-relaxed">
-                      Export your verified active products as a structured CSV feed ready for Google Merchant Center Free Listings, and connect <code>tavunelo.github.io</code> in Google Search Console.
-                    </p>
-                    <button
-                      onClick={exportMerchantFeedCsv}
-                      className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold inline-flex items-center gap-2 transition"
-                    >
-                      <Icon name="Download" className="w-4 h-4" />
-                      <span>Download Google Merchant Center Feed (.CSV)</span>
-                    </button>
-                    <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 text-slate-400">
-                      <div className="font-bold text-slate-200">Organic Search Checklist:</div>
-                      <div>• Canonical URL configured: <code className="text-amber-300">https://tavunelo.github.io/</code></div>
-                      <div>• No fabricated customer reviews or fake schema ratings (prevents Merchant Center suspension).</div>
-                      <div>• Transparent shipping transit windows and returns policy published in footer.</div>
-                    </div>
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-2">
+                    <h2 className="text-base font-bold text-white">Nigeria Payment Onboarding</h2>
+                    <p className="text-slate-400">Start with Paystack Starter or Flutterwave using your real residential address and ID; enable international card processing after verification.</p>
                   </div>
                 </div>
               )}
             </main>
           )}
 
-          {/* ================= FOOTER ================= */}
           <footer className="bg-slate-900 border-t border-slate-800 mt-16 text-xs text-slate-400">
             <div className="max-w-7xl mx-auto px-4 py-10 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
               <div className="space-y-2">
                 <div className="text-base font-extrabold text-white tracking-wider">TAVUNELO</div>
-                <p className="leading-relaxed">
-                  Independent international online retail brand delivering verified everyday essentials worldwide.
-                </p>
+                <p>Independent international online retail brand delivering verified everyday essentials worldwide.</p>
               </div>
               <div className="space-y-2">
                 <div className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Customer Care</div>
                 <ul className="space-y-1.5">
                   <li><button onClick={() => setTrackModalOpen(true)} className="hover:text-amber-400">Track Your Order</button></li>
-                  <li><button onClick={() => setPolicyModalKey("faq")} className="hover:text-amber-400">Frequently Asked Questions</button></li>
+                  <li><button onClick={() => setPolicyModalKey("faq")} className="hover:text-amber-400">FAQ</button></li>
                   <li><button onClick={() => setContactOpen(true)} className="hover:text-amber-400">Contact Support</button></li>
                 </ul>
               </div>
               <div className="space-y-2">
-                <div className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Policies & Transparency</div>
+                <div className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Policies</div>
                 <ul className="space-y-1.5">
-                  <li><button onClick={() => setPolicyModalKey("shipping")} className="hover:text-amber-400">Shipping & Delivery Policy</button></li>
-                  <li><button onClick={() => setPolicyModalKey("returns")} className="hover:text-amber-400">Returns & Refund Policy</button></li>
+                  <li><button onClick={() => setPolicyModalKey("shipping")} className="hover:text-amber-400">Shipping Policy</button></li>
+                  <li><button onClick={() => setPolicyModalKey("returns")} className="hover:text-amber-400">Returns & Refunds</button></li>
                   <li><button onClick={() => setPolicyModalKey("privacy")} className="hover:text-amber-400">Privacy Policy</button></li>
                   <li><button onClick={() => setPolicyModalKey("terms")} className="hover:text-amber-400">Terms & Conditions</button></li>
                 </ul>
               </div>
               <div className="space-y-2">
                 <div className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Priority Markets</div>
-                <p>United States • United Kingdom • Canada • Nigeria • European Union • Australia</p>
-                <p className="text-[11px] text-slate-500 pt-1">
-                  Display rates in USD, NGN, GBP, EUR, CAD & AUD. Checkout currently runs in Test Mode.
-                </p>
+                <p>US • UK • CA • NG • EU • AU</p>
               </div>
             </div>
             <div className="border-t border-slate-800/80 py-4 px-4 text-center text-[11px] text-slate-500">
@@ -1775,7 +1352,6 @@
             </div>
           </footer>
 
-          {/* ================= PRODUCT DETAIL MODAL ================= */}
           {detailProduct && (
             <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
@@ -1784,278 +1360,98 @@
                     <span className="text-xs text-amber-400 font-semibold">{detailProduct.category} • {detailProduct.sku}</span>
                     <h2 className="text-xl font-extrabold text-white mt-1">{detailProduct.name}</h2>
                   </div>
-                  <button onClick={() => setDetailProduct(null)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300">
-                    <Icon name="X" className="w-5 h-5" />
-                  </button>
+                  <button onClick={() => setDetailProduct(null)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300"><Icon name="X" className="w-5 h-5" /></button>
                 </div>
-
                 {detailProduct.image && (
                   <div className="rounded-xl overflow-hidden border border-slate-800 h-56 bg-slate-950">
                     <img src={detailProduct.image} alt={detailProduct.name} className="w-full h-full object-cover" />
                   </div>
                 )}
-
-                <div className={`p-3 rounded-xl border text-xs ${
-                  detailProduct.verified
-                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-200"
-                    : "bg-amber-500/10 border-amber-500/30 text-amber-200"
-                }`}>
-                  <strong>Verification Status:</strong> {detailProduct.statusLabel}
-                </div>
-
                 <p className="text-sm text-slate-300 leading-relaxed">{detailProduct.description}</p>
-
-                <div className="space-y-2">
-                  <div className="text-xs font-bold text-slate-300">Select Option / Variant:</div>
-                  <div className="flex flex-wrap gap-2">
-                    {detailProduct.variants.map((v) => (
-                      <button
-                        key={v}
-                        onClick={() => setSelectedVariant(v)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                          selectedVariant === v
-                            ? "bg-amber-500 text-slate-950 border-amber-400"
-                            : "bg-slate-800 text-slate-200 border-slate-700"
-                        }`}
-                      >
-                        {v}
-                      </button>
-                    ))}
-                  </div>
+                <div className="flex flex-wrap gap-2">
+                  {detailProduct.variants.map((v) => (
+                    <button key={v} onClick={() => setSelectedVariant(v)} className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${selectedVariant === v ? "bg-amber-500 text-slate-950 border-amber-400" : "bg-slate-800 text-slate-200 border-slate-700"}`}>
+                      {v}
+                    </button>
+                  ))}
                 </div>
-
-                <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-1.5 text-xs text-slate-400">
-                  <div>• <strong>Verified Destinations:</strong> {detailProduct.destinations.join(", ")}</div>
-                  <div>• <strong>Estimated Transit:</strong> {detailProduct.deliveryEstimate}</div>
-                  <div>• <strong>Sourcing Audit:</strong> {detailProduct.supplierReliability}</div>
-                </div>
-
                 <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-                  <div>
-                    <div className="text-2xl font-extrabold text-white">
-                      {formatPrice(calculateEconomics(detailProduct).retailUsd)}
-                    </div>
-                    <div className="text-[11px] text-slate-400">
-                      {calculateEconomics(detailProduct).pricePending ? "Awaiting supplier pricing" : "Tracked international delivery included"}
-                    </div>
-                  </div>
-
+                  <div className="text-2xl font-extrabold text-white">{formatPrice(calculateEconomics(detailProduct).retailUsd)}</div>
                   {detailProduct.verified && detailProduct.stock > 0 && !calculateEconomics(detailProduct).pricePending ? (
-                    <button
-                      onClick={() => {
-                        addToCart(detailProduct, selectedVariant);
-                        setDetailProduct(null);
-                      }}
-                      className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition"
-                    >
+                    <button onClick={() => { addToCart(detailProduct, selectedVariant); setDetailProduct(null); }} className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">
                       Add to Bag
                     </button>
                   ) : (
-                    <span className="px-4 py-2 rounded-xl bg-slate-800 text-slate-400 text-xs font-semibold">
-                      Awaiting Verification
-                    </span>
+                    <span className="px-4 py-2 rounded-xl bg-slate-800 text-slate-400 text-xs font-semibold">Awaiting Verification</span>
                   )}
                 </div>
               </div>
             </div>
           )}
 
-          {/* ================= CART & SECURE CHECKOUT DRAWER ================= */}
           {cartOpen && (
             <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
               <div className="bg-slate-900 border-l border-slate-800 w-full max-w-md h-full flex flex-col justify-between p-6 overflow-y-auto">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                    <h2 className="text-lg font-extrabold text-white">
-                      {checkoutStep === "cart" ? "Your Shopping Bag" : checkoutStep === "details" ? "International Checkout" : "Order Confirmed"}
-                    </h2>
-                    <button onClick={() => setCartOpen(false)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300">
-                      <Icon name="X" className="w-5 h-5" />
-                    </button>
+                    <h2 className="text-lg font-extrabold text-white">{checkoutStep === "cart" ? "Your Shopping Bag" : checkoutStep === "details" ? "International Checkout" : "Order Confirmed"}</h2>
+                    <button onClick={() => setCartOpen(false)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300"><Icon name="X" className="w-5 h-5" /></button>
                   </div>
-
                   {checkoutStep === "cart" && (
-                    <>
-                      {cartTotals.items.length === 0 ? (
-                        <div className="text-center py-16 text-sm text-slate-400">
-                          Your shopping bag is currently empty. Browse verified TAVUNELO products to begin.
-                        </div>
-                      ) : (
-                        <div className="space-y-3">
-                          {cartTotals.items.map((item) => (
-                            <div key={`${item.productId}-${item.variant}`} className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs">
-                              <div>
-                                <div className="font-bold text-white">{item.product.name}</div>
-                                <div className="text-slate-400">Variant: {item.variant}</div>
-                                <div className="text-amber-400 font-bold mt-1">{formatPrice(item.econ.retailUsd * item.qty)}</div>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <button
-                                  onClick={() =>
-                                    setCart((prev) =>
-                                      prev
-                                        .map((c) =>
-                                          c.productId === item.productId && c.variant === item.variant
-                                            ? { ...c, qty: c.qty - 1 }
-                                            : c
-                                        )
-                                        .filter((c) => c.qty > 0)
-                                    )
-                                  }
-                                  className="w-7 h-7 rounded bg-slate-800 text-white font-bold"
-                                >
-                                  -
-                                </button>
-                                <span className="font-bold">{item.qty}</span>
-                                <button
-                                  onClick={() =>
-                                    setCart((prev) =>
-                                      prev.map((c) =>
-                                        c.productId === item.productId && c.variant === item.variant
-                                          ? { ...c, qty: c.qty + 1 }
-                                          : c
-                                      )
-                                    )
-                                  }
-                                  className="w-7 h-7 rounded bg-slate-800 text-white font-bold"
-                                >
-                                  +
-                                </button>
-                              </div>
+                    cartTotals.items.length === 0 ? (
+                      <div className="text-center py-16 text-sm text-slate-400">Your shopping bag is empty.</div>
+                    ) : (
+                      <div className="space-y-3">
+                        {cartTotals.items.map((item) => (
+                          <div key={`${item.productId}-${item.variant}`} className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs">
+                            <div>
+                              <div className="font-bold text-white">{item.product.name}</div>
+                              <div className="text-amber-400 font-bold mt-1">{formatPrice(item.econ.retailUsd * item.qty)}</div>
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </>
+                            <div className="flex items-center gap-2">
+                              <button onClick={() => setCart((prev) => prev.map((c) => c.productId === item.productId && c.variant === item.variant ? { ...c, qty: c.qty - 1 } : c).filter((c) => c.qty > 0))} className="w-7 h-7 rounded bg-slate-800 text-white font-bold">-</button>
+                              <span className="font-bold">{item.qty}</span>
+                              <button onClick={() => setCart((prev) => prev.map((c) => c.productId === item.productId && c.variant === item.variant ? { ...c, qty: c.qty + 1 } : c))} className="w-7 h-7 rounded bg-slate-800 text-white font-bold">+</button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )
                   )}
-
                   {checkoutStep === "details" && (
                     <form id="checkout-form" onSubmit={handlePlaceOrder} className="space-y-3 text-xs">
-                      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200">
-                        <strong>Test Mode Checkout:</strong> No real money is charged while payment provider onboarding is in test mode.
-                      </div>
-                      <input
-                        type="text"
-                        required
-                        placeholder="Full Name *"
-                        value={customerForm.name}
-                        onChange={(e) => setCustomerForm({ ...customerForm, name: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
-                      />
-                      <input
-                        type="email"
-                        required
-                        placeholder="Email Address (for order confirmation & tracking) *"
-                        value={customerForm.email}
-                        onChange={(e) => setCustomerForm({ ...customerForm, email: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
-                      />
-                      <input
-                        type="tel"
-                        required
-                        placeholder="Phone Number (required for international courier) *"
-                        value={customerForm.phone}
-                        onChange={(e) => setCustomerForm({ ...customerForm, phone: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
-                      />
-                      <input
-                        type="text"
-                        required
-                        placeholder="Street Delivery Address *"
-                        value={customerForm.address}
-                        onChange={(e) => setCustomerForm({ ...customerForm, address: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
-                      />
+                      <input type="text" required placeholder="Full Name *" value={customerForm.name} onChange={(e) => setCustomerForm({ ...customerForm, name: e.target.value })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+                      <input type="email" required placeholder="Email Address *" value={customerForm.email} onChange={(e) => setCustomerForm({ ...customerForm, email: e.target.value })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+                      <input type="tel" required placeholder="Phone Number *" value={customerForm.phone} onChange={(e) => setCustomerForm({ ...customerForm, phone: e.target.value })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+                      <input type="text" required placeholder="Street Address *" value={customerForm.address} onChange={(e) => setCustomerForm({ ...customerForm, address: e.target.value })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
                       <div className="grid grid-cols-2 gap-2">
-                        <input
-                          type="text"
-                          required
-                          placeholder="City / State *"
-                          value={customerForm.city}
-                          onChange={(e) => setCustomerForm({ ...customerForm, city: e.target.value })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
-                        />
-                        <input
-                          type="text"
-                          placeholder="Postal / ZIP Code"
-                          value={customerForm.postalCode}
-                          onChange={(e) => setCustomerForm({ ...customerForm, postalCode: e.target.value })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
-                        />
+                        <input type="text" required placeholder="City / State *" value={customerForm.city} onChange={(e) => setCustomerForm({ ...customerForm, city: e.target.value })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+                        <input type="text" placeholder="Postal Code" value={customerForm.postalCode} onChange={(e) => setCustomerForm({ ...customerForm, postalCode: e.target.value })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
                       </div>
-
-                      <div className="space-y-1 pt-1">
-                        <label className="text-slate-300 font-semibold">Payment Gateway (Test Mode)</label>
-                        <select
-                          value={customerForm.gateway}
-                          onChange={(e) => setCustomerForm({ ...customerForm, gateway: e.target.value })}
-                          className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"
-                        >
-                          <option value="paystack_test">Paystack Checkout (Settles in NGN)</option>
-                          <option value="flutterwave_test">Flutterwave International Checkout (Settles in USD)</option>
-                        </select>
-                      </div>
+                      <select value={customerForm.gateway} onChange={(e) => setCustomerForm({ ...customerForm, gateway: e.target.value })} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                        <option value="paystack_test">Paystack Checkout (Test Mode - NGN)</option>
+                        <option value="flutterwave_test">Flutterwave Checkout (Test Mode - USD)</option>
+                      </select>
                     </form>
                   )}
-
                   {checkoutStep === "success" && lastOrder && (
                     <div className="bg-slate-950 border border-emerald-500/40 rounded-2xl p-5 space-y-3 text-xs">
-                      <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
-                        <Icon name="CheckCircle2" className="w-5 h-5" />
-                        <span>Payment Confirmed ({lastOrder.id})</span>
-                      </div>
-                      <p className="text-slate-300">
-                        Thank you, <strong>{lastOrder.customerName}</strong>. Your order has been recorded and queued for verified supplier fulfilment.
-                      </p>
-                      <div className="p-3 rounded-xl bg-slate-900 space-y-1 text-slate-400">
-                        <div>• Order ID: <strong className="text-white font-mono">{lastOrder.id}</strong></div>
-                        <div>• Destination: <strong className="text-white">{lastOrder.destinationMarket}</strong></div>
-                        <div>• Settlement Currency: <strong className="text-white">{lastOrder.settlementCurrency}</strong></div>
-                      </div>
-                      <button
-                        onClick={() => {
-                          setCartOpen(false);
-                          setViewMode("admin");
-                          setAdminTab("fulfilment");
-                        }}
-                        className="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold"
-                      >
-                        Inspect Order in Owner Dashboard →
-                      </button>
+                      <div className="text-emerald-400 font-bold text-sm">Order Confirmed ({lastOrder.id})</div>
+                      <button onClick={() => copyOrderSummary(lastOrder)} className="w-full py-2 rounded-xl bg-slate-800 text-white font-semibold">Copy Order Summary</button>
+                      <button onClick={() => { setCartOpen(false); setViewMode("admin"); setAdminTab("fulfilment"); }} className="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Open Fulfilment Queue →</button>
                     </div>
                   )}
                 </div>
-
                 {cartTotals.items.length > 0 && checkoutStep !== "success" && (
                   <div className="border-t border-slate-800 pt-4 space-y-3">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-slate-400">Total ({selectedMarket.name}):</span>
+                      <span className="text-slate-400">Total:</span>
                       <span className="text-xl font-extrabold text-white">{formatPrice(cartTotals.retailUsd)}</span>
                     </div>
                     {checkoutStep === "cart" ? (
-                      <button
-                        onClick={() => setCheckoutStep("details")}
-                        className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition"
-                      >
-                        Proceed to Secure Checkout
-                      </button>
+                      <button onClick={() => setCheckoutStep("details")} className="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Proceed to Checkout</button>
                     ) : (
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setCheckoutStep("cart")}
-                          className="px-4 py-3 rounded-xl bg-slate-800 text-slate-200 font-semibold text-xs"
-                        >
-                          Back
-                        </button>
-                        <button
-                          type="submit"
-                          form="checkout-form"
-                          className="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition"
-                        >
-                          Confirm Test Payment
-                        </button>
-                      </div>
+                      <button type="submit" form="checkout-form" className="w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Confirm Test Payment</button>
                     )}
                   </div>
                 )}
@@ -2063,137 +1459,75 @@
             </div>
           )}
 
-          {/* ================= WISHLIST DRAWER ================= */}
           {wishlistOpen && (
             <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
-              <div className="bg-slate-900 border-l border-slate-800 w-full max-w-md h-full p-6 flex flex-col justify-between">
-                <div className="space-y-4 overflow-y-auto">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                    <h2 className="text-lg font-extrabold text-white">Saved Wishlist ({wishlist.length})</h2>
-                    <button onClick={() => setWishlistOpen(false)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300">
-                      <Icon name="X" className="w-5 h-5" />
-                    </button>
-                  </div>
-                  {wishlist.length === 0 ? (
-                    <p className="text-xs text-slate-400 py-10 text-center">No saved items yet.</p>
-                  ) : (
-                    <div className="space-y-3">
-                      {wishlist.map((id) => {
-                        const p = products.find((x) => x.id === id);
-                        if (!p) return null;
-                        return (
-                          <div key={id} className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-2 text-xs">
-                            <div>
-                              <div className="font-bold text-white">{p.name}</div>
-                              <div className="text-amber-400 font-bold">{formatPrice(calculateEconomics(p).retailUsd)}</div>
-                            </div>
-                            <button
-                              onClick={() => toggleWishlist(id)}
-                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300"
-                            >
-                              Remove
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
+              <div className="bg-slate-900 border-l border-slate-800 w-full max-w-md h-full p-6 space-y-4 overflow-y-auto">
+                <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+                  <h2 className="text-lg font-extrabold text-white">Wishlist ({wishlist.length})</h2>
+                  <button onClick={() => setWishlistOpen(false)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300"><Icon name="X" className="w-5 h-5" /></button>
                 </div>
+                {wishlist.map((id) => {
+                  const p = products.find((x) => x.id === id);
+                  if (!p) return null;
+                  return (
+                    <div key={id} className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between text-xs">
+                      <span className="font-bold text-white">{p.name}</span>
+                      <button onClick={() => toggleWishlist(id)} className="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300">Remove</button>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {/* ================= ORDER TRACKING MODAL ================= */}
           {trackModalOpen && (
             <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-extrabold text-white">Track Your TAVUNELO Order</h2>
-                  <button onClick={() => setTrackModalOpen(false)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300">
-                    <Icon name="X" className="w-5 h-5" />
-                  </button>
+                  <h2 className="text-lg font-extrabold text-white">Track Order</h2>
+                  <button onClick={() => setTrackModalOpen(false)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300"><Icon name="X" className="w-5 h-5" /></button>
                 </div>
-                <input
-                  type="text"
-                  value={trackLookup}
-                  onChange={(e) => setTrackLookup(e.target.value)}
-                  placeholder="Enter Order ID (e.g., TAV-1001) or checkout email"
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white"
-                />
+                <input type="text" value={trackLookup} onChange={(e) => setTrackLookup(e.target.value)} placeholder="Order ID (e.g., TAV-1001) or email" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
                 {trackedOrderResult ? (
-                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono font-bold text-amber-400">{trackedOrderResult.id}</span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">
-                        {trackedOrderResult.fulfilmentStatus}
-                      </span>
-                    </div>
-                    <div className="text-slate-300">Recipient: {trackedOrderResult.customerName}</div>
-                    <div className="text-slate-400">
-                      Tracking Number:{" "}
-                      <strong className="text-white font-mono">
-                        {trackedOrderResult.trackingNumber || "Pending warehouse dispatch"}
-                      </strong>
-                    </div>
+                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs space-y-1">
+                    <div className="font-mono font-bold text-amber-400">{trackedOrderResult.id}</div>
+                    <div>Status: {trackedOrderResult.fulfilmentStatus}</div>
+                    <div>Tracking: {trackedOrderResult.trackingNumber || "Pending dispatch"}</div>
                   </div>
-                ) : (
-                  <p className="text-xs text-slate-400">
-                    {orders.length > 0
-                      ? `Latest order ID in this session: ${orders[0].id}`
-                      : "Enter your order reference above after placing an order."}
-                  </p>
-                )}
+                ) : <p className="text-xs text-slate-400">Enter an order ID or email to check status.</p>}
               </div>
             </div>
           )}
 
-          {/* ================= POLICY MODAL ================= */}
           {policyModalKey && POLICY_CONTENT[policyModalKey] && (
             <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                   <h2 className="text-lg font-extrabold text-white">{POLICY_CONTENT[policyModalKey].title}</h2>
-                  <button onClick={() => setPolicyModalKey(null)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300">
-                    <Icon name="X" className="w-5 h-5" />
-                  </button>
+                  <button onClick={() => setPolicyModalKey(null)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300"><Icon name="X" className="w-5 h-5" /></button>
                 </div>
-                <div className="space-y-4 text-xs text-slate-300 leading-relaxed">
-                  {POLICY_CONTENT[policyModalKey].sections.map((sec) => (
-                    <div key={sec.h} className="space-y-1">
-                      <h3 className="font-bold text-amber-400">{sec.h}</h3>
-                      <p>{sec.b}</p>
-                    </div>
-                  ))}
-                </div>
+                {POLICY_CONTENT[policyModalKey].sections.map((sec) => (
+                  <div key={sec.h} className="space-y-1 text-xs">
+                    <h3 className="font-bold text-amber-400">{sec.h}</h3>
+                    <p className="text-slate-300">{sec.b}</p>
+                  </div>
+                ))}
               </div>
             </div>
           )}
 
-          {/* ================= CONTACT SUPPORT MODAL ================= */}
           {contactOpen && (
             <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-extrabold text-white">TAVUNELO Customer Support</h2>
-                  <button onClick={() => setContactOpen(false)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300">
-                    <Icon name="X" className="w-5 h-5" />
-                  </button>
+                  <h2 className="text-lg font-extrabold text-white">Contact Support</h2>
+                  <button onClick={() => setContactOpen(false)} className="p-1.5 rounded-lg bg-slate-800 text-slate-300"><Icon name="X" className="w-5 h-5" /></button>
                 </div>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setContactOpen(false);
-                    notify("Support enquiry logged. Include your Order ID for priority handling.", "success");
-                  }}
-                  className="space-y-3 text-xs"
-                >
+                <form onSubmit={(e) => { e.preventDefault(); setContactOpen(false); notify("Support enquiry logged.", "success"); }} className="space-y-3 text-xs">
                   <input type="text" required placeholder="Your Name" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
                   <input type="email" required placeholder="Your Email" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
-                  <input type="text" placeholder="Order ID (Optional, e.g. TAV-1001)" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
                   <textarea rows="3" required placeholder="How can we help?" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
-                  <button type="submit" className="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">
-                    Send Support Request
-                  </button>
+                  <button type="submit" className="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Send Request</button>
                 </form>
               </div>
             </div>
