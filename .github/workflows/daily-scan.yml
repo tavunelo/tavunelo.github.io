@@ -1,31 +1,38 @@
-name: TAVUNELO Daily Trend Scanner
+name: Sync CJdropshipping Products
 
 on:
   schedule:
-    - cron: "30 6 * * *" # 7:30 AM Lagos time (WAT = UTC+1)
-  workflow_dispatch: # Allows manual testing from the Actions tab
+    - cron: "0 */12 * * *" # Runs every 12 hours (UTC)
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  scan:
+  sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Run TAVUNELO scanner
-        run: python scanner.py
-
+      - name: Sync catalog from CJdropshipping
+        env:
+          CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
+          CJ_MAX_PRODUCTS: "250"
+          CJ_PAGE_SIZE: "50"
+          CJ_PAGES_PER_QUERY: "2"
+        run: python sync_cj.py
       - name: Commit updated products.json
         run: |
-          git config user.name "tavunelo-bot"
-          git config user.email "bot@tavunelo.github.io"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add products.json
-          git diff --staged --quiet || (git commit -m "Auto-update products.json from daily scan" && git push)
+          if git diff --staged --quiet; then
+            echo "No catalog changes to commit."
+          else
+            git commit -m "chore: sync products.json from CJdropshipping"
+            git push
+          fi
+concurrency:
+  
