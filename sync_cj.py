@@ -13,8 +13,8 @@ if not API_KEY:
     print("ERROR: CJ_API_KEY environment variable is required.", file=sys.stderr)
     sys.exit(1)
 
-MAX_PRODUCTS = max(1, int(os.environ.get("CJ_MAX_PRODUCTS", "120")))
-PAGE_SIZE = min(max(1, int(os.environ.get("CJ_PAGE_SIZE", "20"))), 100)
+MAX_PRODUCTS = max(1, int(os.environ.get("CJ_MAX_PRODUCTS", "250")))
+PAGE_SIZE = min(max(1, int(os.environ.get("CJ_PAGE_SIZE", "50"))), 100)
 PAGES_PER_QUERY = max(1, int(os.environ.get("CJ_PAGES_PER_QUERY", "2")))
 DELAY_SECONDS = max(0.2, float(os.environ.get("CJ_REQUEST_DELAY_SEC", "1.25")))
 
@@ -22,22 +22,28 @@ SEARCH_QUERIES = [
     None,
     "christmas",
     "gift",
+    "iphone",
+    "phone case",
+    "charger",
+    "underwear",
+    "socks",
+    "hoodie",
     "electronics",
     "home",
+    "kitchen",
     "beauty",
-    "fashion",
     "shoes",
     "pet",
     "car",
 ]
 
 CATEGORY_RULES = [
-    ("Electronics & Gadgets", ("phone", "electron", "usb", "fan", "gadget", "audio", "cable", "led", "charger", "smart")),
+    ("Electronics & Gadgets", ("iphone", "phone", "electron", "usb", "fan", "gadget", "audio", "cable", "led", "charger", "smart")),
     ("Home & Kitchen", ("kitchen", "home", "mop", "clean", "cup", "storage", "mat", "cook", "decor")),
     ("Beauty & Personal Care", ("beauty", "skin", "hair", "makeup", "health", "posture", "serum", "massage")),
     ("Travel Accessories", ("bag", "travel", "luggage", "backpack", "pouch")),
-    ("Fashion & Clothing", ("cloth", "shirt", "dress", "wear", "jacket", "hoodie", "pant", "apparel")),
-    ("Shoes & Accessories", ("shoe", "sneaker", "boot", "watch", "jewelry", "ring", "slipper")),
+    ("Fashion & Clothing", ("underwear", "boxer", "brief", "bra", "cloth", "shirt", "dress", "wear", "jacket", "hoodie", "pant", "apparel")),
+    ("Shoes & Accessories", ("shoe", "sneaker", "boot", "watch", "jewelry", "ring", "slipper", "sock")),
     ("Pet Supplies", ("pet", "dog", "cat", "leash")),
     ("Automotive & Car Care", ("car", "auto", "vehicle", "dash")),
 ]
@@ -47,7 +53,7 @@ def request_json(method, url, payload=None, headers=None, retries=3):
     body = json.dumps(payload).encode("utf-8") if payload is not None else None
     req_headers = {
         "Content-Type": "application/json",
-        "User-Agent": "TAVUNELO-Sync/3.0",
+        "User-Agent": "TAVUNELO-Sync/4.0",
     }
     if headers:
         req_headers.update(headers)
@@ -143,7 +149,7 @@ def collect_tags(name, raw_category, keyword):
     haystack = f"{name} {raw_category} {keyword or ''}".lower()
     if keyword:
         tags.add(keyword.strip().lower())
-    for term in ("christmas", "xmas", "holiday", "gift", "winter", "new year", "portable", "travel"):
+    for term in ("christmas", "xmas", "holiday", "gift", "iphone", "underwear", "portable", "travel"):
         if term in haystack:
             tags.add(term)
     if "xmas" in haystack or "christmas" in haystack:
